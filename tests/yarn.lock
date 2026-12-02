@@ -219,12 +219,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:26.6.6":
-  version: 26.6.6
-  resolution: "@types/node@npm:26.6.6"
+"@types/node@npm:26.6.8":
+  version: 26.6.8
+  resolution: "@types/node@npm:26.6.8"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10/07c6c6fc1f5cc89c700ac9ebcebd42b000fef234bf0b80e9461a8f077105f15faf16df95b83745e0c0e37338d1fbc28cb402ef27b5787fd7a57b492c926ff7ae
+  checksum: 10/1d4f0c87a906c8485e412af5cb67bf1c26f04ece4539ad4fe9510e18a1dec06f324cf003a12b611cd3e36ebab411fa6721189ac849429666af87881db8d83254
   languageName: node
   linkType: hard
 
@@ -2222,7 +2222,7 @@ __metadata:
   resolution: "tests@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@types/node": "npm:26.6.6"
+    "@types/node": "npm:26.6.8"
     adm-zip: "npm:^0.6.1"
     cypress: "npm:^16.3.0"
     cypress-map: "npm:^1.57.1"
