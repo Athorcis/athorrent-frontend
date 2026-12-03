@@ -26,6 +26,7 @@ class TwigHelperExtension extends AbstractExtension
 
     public function __construct(
         private readonly LocalizedKeyGenerator $keyGenerator,
+        #[Autowire(service: 'security.access_map')]
         private readonly AccessMapInterface $accessMap,
         private readonly RequestStack $requestStack,
         private readonly IconRendererInterface $iconRenderer,

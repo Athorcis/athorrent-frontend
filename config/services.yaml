@@ -8,7 +8,6 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     app.locales: [fr, en]
-    app.public_dir: '%kernel.project_dir%/public'
     .container.dumper.inline_factories: true
 
 services:
@@ -16,8 +15,6 @@ services:
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
-        bind:
-            $publicDir: '%app.public_dir%'
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
@@ -26,38 +23,10 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
-    Symfony\Component\Security\Http\AccessMapInterface: '@security.access_map'
     Athorrent\Database\Repository\SharingRepository:
         factory: ['@doctrine.orm.default_entity_manager', getRepository]
         arguments: [Athorrent\Database\Entity\Sharing]
-        lazy: true
 
     Athorrent\Database\Repository\UserRepository:
         factory: ['@doctrine.orm.default_entity_manager', getRepository]
         arguments: [Athorrent\Database\Entity\User]
-
-    Athorrent\Routing\AttributeDirectoryLoader:
-        tags: [routing.loader]
-
-    Athorrent\Routing\AttributeClassLoader:
-        arguments:
-            $locales: '%app.locales%'
-            $defaultLocale: '%kernel.default_locale%'
-
-    Athorrent\Utils\TorrentManagerFactory:
-        lazy: true
-
-    Athorrent\Utils\TorrentManagerValueResolver:
-        tags:
-            - { name: controller.argument_value_resolver }
-
-    Athorrent\Filesystem\FilesystemValueResolver:
-        tags:
-            - { name: controller.argument_value_resolver }
-
-    Athorrent\Backend\Process\Docker\DockerClient:
-        arguments:
-            $loop: null
-            $url: '%env(DOCKER_API_ENDPOINT)%'
-
-    Clue\React\Docker\Client: '@Athorrent\Backend\Process\Docker\DockerClient'

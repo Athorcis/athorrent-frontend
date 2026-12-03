@@ -8,11 +8,13 @@ use Athorrent\Database\Entity\Sharing;
 use Athorrent\Database\Entity\User;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
+use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 
 /**
  * @extends EntityRepository<Sharing>
  * @implements PaginableRepositoryInterface<Sharing>
  */
+#[Autoconfigure(lazy: true)]
 class SharingRepository extends EntityRepository implements PaginableRepositoryInterface
 {
     /** @use PaginableRepositoryTrait<Sharing> */
