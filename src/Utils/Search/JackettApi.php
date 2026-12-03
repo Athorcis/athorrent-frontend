@@ -87,9 +87,8 @@ class JackettApi
     private ?Cookie $authCookie = null;
 
     public function __construct(
+        #[Autowire(service: 'jackett.client')]
         private readonly HttpClientInterface $http,
-        #[Autowire('%env(JACKETT_ORIGIN)%')]
-        private readonly string $origin,
         #[Autowire('%env(JACKET_ADMIN_PASSWORD)%')]
         private readonly string $adminPassword,
         #[Autowire('%env(JACKET_API_KEY)%')]
@@ -97,17 +96,9 @@ class JackettApi
     ) {
     }
 
-    /**
-     * @param array<string, mixed> $options
-     */
-    protected function sendRequest(string $method, string $path, array $options = []): ResponseInterface
-    {
-        return $this->http->request($method, $this->origin . $path, $options);
-    }
-
     protected function login(): Cookie
     {
-        $response = $this->sendRequest('POST', '/UI/Dashboard', [
+        $response = $this->http->request('POST', '/UI/Dashboard', [
             'body' => ['password' => $this->adminPassword],
             'max_redirects' => 0,
         ]);
@@ -129,7 +120,7 @@ class JackettApi
      */
     protected function queryInternalApi(string $method, string $path, array $options = []): ResponseInterface
     {
-        return $this->sendRequest($method, $path, array_merge_recursive($options, [
+        return $this->http->request($method, $path, array_merge_recursive($options, [
             'headers' => ['Cookie' => $this->getCookieHeader()],
         ]));
     }
@@ -139,7 +130,7 @@ class JackettApi
      */
     protected function queryExternalApi(string $method, string $path, array $options = []): ResponseInterface
     {
-        return $this->sendRequest($method, $path, array_merge_recursive($options, [
+        return $this->http->request($method, $path, array_merge_recursive($options, [
             'query' => ['apikey' => $this->apiKey],
         ]));
     }

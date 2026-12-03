@@ -15,10 +15,9 @@ class BackendManagerProxy
     private bool $allowTransportExceptions = false;
 
     public function __construct(
+        #[Autowire(service: 'backend_manager.client')]
         private readonly HttpClientInterface $http,
         private readonly LoggerInterface $logger,
-        #[Autowire('%env(BACKEND_MANAGER_HOST)%')]
-        private readonly string $backendManagerHost,
     ) {
     }
 
@@ -33,7 +32,7 @@ class BackendManagerProxy
     protected function request(string $method, string $path, array $options = []): void
     {
         try {
-            $response = $this->http->request($method, sprintf('http://%s:8080', $this->backendManagerHost) . $path, $options);
+            $response = $this->http->request($method, $path, $options);
             $response->getHeaders(); // response is lazy so to get errors we need to access it
         }
         catch (TransportExceptionInterface $e) {
