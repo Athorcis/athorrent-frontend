@@ -44,10 +44,6 @@ class SearchController extends AbstractController
             'source' => $source,
             'sources' => $sources,
             'results' => $results,
-            '_strings' => [
-                'torrents.magnetModal.title',
-                'error.unknownError',
-            ],
         ], 'showSearch');
     }
 }

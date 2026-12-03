@@ -3,6 +3,7 @@ import {AbstractPage} from './core/abstract-page';
 import {Application} from './core/application';
 import {on} from './core/events';
 import {noParallelRun} from './core/utils';
+import {t} from './core/translator';
 
 class SharingsPage extends AbstractPage {
 
@@ -22,8 +23,7 @@ class SharingsPage extends AbstractPage {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'sharings.removalConfirmation',
-            { path: this.getSharingPath(target) },
+            t('sharings.removalConfirmation', { path: this.getSharingPath(target) }),
             async () => {
                 await this.sendRequest('removeSharing', {
                     id: this.getSharingId(target)

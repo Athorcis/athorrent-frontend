@@ -2,7 +2,7 @@ import Dropzone, {DropzoneFile, DropzoneOptions} from 'dropzone';
 import type {Router} from "./router";
 import type {SecurityManager} from "./security-manager";
 import type {UiManager} from "./ui-manager";
-import type {Translator} from "./translator";
+import {t} from "./translator";
 
 export type DropzoneType = 'file'|'directory';
 
@@ -29,7 +29,6 @@ export class UploadManager implements UploadManagerInterface{
         private router: Router,
         private securityManager: SecurityManager,
         private ui: UiManager,
-        private translator: Translator,
     ) {}
 
     protected initialize(options: UploadOptions): [Dropzone, HTMLDialogElement] {
@@ -49,8 +48,8 @@ export class UploadManager implements UploadManagerInterface{
             ...options.dropzone,
             url: this.router.generateUrl(route),
             paramName: 'file',
-            dictFileTooBig: this.translator.translate('error.fileTooBig'),
-            dictResponseError: this.translator.translate('error.serverError'),
+            dictFileTooBig: t('error.fileTooBig'),
+            dictResponseError: t('error.serverError'),
             previewTemplate: document.querySelector('#template-dropzone-preview')!.innerHTML,
             createImageThumbnails: false,
             parallelUploads: 1,

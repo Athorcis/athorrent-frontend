@@ -1,4 +1,3 @@
-import {Translator} from './translator';
 import type {Router} from './router';
 import {SecurityManager} from './security-manager';
 import {AbstractPage} from './abstract-page';
@@ -14,8 +13,6 @@ export class Application {
 
     private readonly securityManager: SecurityManager;
 
-    private readonly translator: Translator;
-
     readonly routerProvider: RouterProvider;
 
     constructor(config: Partial<AppConfig>) {
@@ -29,8 +26,7 @@ export class Application {
         };
 
         this.securityManager = new SecurityManager();
-        this.translator = new Translator(config.strings!);
-        this.ui = new UiManager(this.translator);
+        this.ui = new UiManager();
     }
 
     protected async initRouter(routes: Routes, routeParams: Params): Promise<Router> {
@@ -52,7 +48,7 @@ export class Application {
 
         if (pageType) {
             const page = new pageType();
-            page.injectServices(this.routerProvider, this.translator, this.ui, this.securityManager);
+            page.injectServices(this.routerProvider, this.ui, this.securityManager);
             page.init();
         }
     }

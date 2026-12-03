@@ -43,6 +43,7 @@
         "symfony/twig-bundle": "8.1.*",
         "symfony/uid": "8.1.*",
         "symfony/ux-icons": "^3.7.0",
+        "symfony/ux-translator": "^3.8",
         "symfony/validator": "8.1.*",
         "symfony/webpack-encore-bundle": "^2.4.3",
         "symfony/yaml": "8.1.*",

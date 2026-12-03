@@ -35,15 +35,6 @@ class UserController extends AbstractController
     {
         $view = new PaginatedView($request, $this->userRepository, 10);
 
-        $view->addStrings([
-            'users.passwordResetConfirmation',
-            'users.newPasswordModalTitle',
-            'users.deletionConfirmation',
-            'common.cancel',
-            'common.confirm',
-            'common.copy',
-        ]);
-
         return $view;
     }
 

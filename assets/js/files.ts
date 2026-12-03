@@ -3,6 +3,7 @@ import {AbstractPage} from './core/abstract-page';
 import {Application} from './core/application';
 import {on} from './core/events';
 import {decodeBase64, getQueryParam, noParallelRun, withButtonLoading} from "./core/utils";
+import {t} from './core/translator';
 import type {DropzoneFile} from 'dropzone';
 import type {DropzoneType, UploadManagerInterface} from './core/upload-manager';
 
@@ -72,7 +73,7 @@ class FilesPage extends AbstractPage {
         anchorEl.textContent = link;
 
         this.ui.showCopyableModal({
-            title: 'files.sharingLink',
+            title: t('files.sharingLink'),
             value: link,
             content: anchorEl,
             id: 'dialog-sharing-link',
@@ -111,8 +112,7 @@ class FilesPage extends AbstractPage {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'sharings.removalConfirmation',
-            { path: this.getFileName(target) },
+            t('sharings.removalConfirmation', { path: this.getFileName(target) }),
             async () => {
                 await this.sendRequest('removeSharing', {
                     id: this.getSharingId(target, '.sharing-remove')
@@ -133,8 +133,7 @@ class FilesPage extends AbstractPage {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'files.removalConfirmation',
-            { entry: this.getFileName(target) },
+            t('files.removalConfirmation', { entry: this.getFileName(target) }),
             async () => {
                 await this.sendRequest('removeFile', {
                     path: this.getFilePath(target)
@@ -185,11 +184,11 @@ class FilesPage extends AbstractPage {
 
         if (this.uploadManager === null) {
             const {UploadManager} = await import("./core/upload-manager");
-            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui, this.translator);
+            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui);
         }
 
         this.uploadManager.trigger({
-            title: 'files.upload',
+            title: t('files.upload'),
             route: 'addFile',
             type,
 
@@ -210,7 +209,7 @@ class FilesPage extends AbstractPage {
                         filenames,
                     });
 
-                    if (result.exists.length > 0 && !(await this.confirm('files.overwriteConfirm'))) {
+                    if (result.exists.length > 0 && !(await this.confirm(t('files.overwriteConfirm')))) {
                         modal.close();
                         return;
                     }

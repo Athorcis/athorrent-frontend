@@ -78,18 +78,6 @@ abstract class AbstractFileController extends AbstractController
             'breadcrumb' => $breadcrumb,
             'dir' => $dirEntry,
             'files' => $entries,
-            '_strings' => [
-                'files.sharingLink',
-                'files.removalConfirmation',
-                'files.upload',
-                'files.overwriteConfirm',
-                'sharings.removalConfirmation',
-                'common.cancel',
-                'common.confirm',
-                'common.copy',
-                'error.fileTooBig',
-                'error.serverError',
-            ],
         ], 'listFiles');
     }
 

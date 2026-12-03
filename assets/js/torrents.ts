@@ -5,6 +5,7 @@ import {on} from './core/events';
 import type {UploadManagerInterface} from "./core/upload-manager";
 import type {Router} from './core/router';
 import {getQueryParam, noParallelRun, setAsyncInterval} from "./core/utils";
+import {t} from './core/translator';
 
 const torrentListTimeout = 2000;
 
@@ -226,8 +227,7 @@ class TorrentsPage extends AbstractPage {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'torrents.removalConfirmation',
-            { torrent: this.getTorrentName(target) },
+            t('torrents.removalConfirmation', { torrent: this.getTorrentName(target) }),
             async () => {
                 await this.applyActionToTorrent('removeTorrent', target);
             },
@@ -251,11 +251,11 @@ class TorrentsPage extends AbstractPage {
 
         if (this.uploadManager === null) {
             const {UploadManager} = await import("./core/upload-manager");
-            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui, this.translator);
+            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui);
         }
 
         this.uploadManager.trigger({
-            title: 'torrents.addTorrent',
+            title: t('torrents.addTorrent'),
             route: 'uploadTorrent',
 
             dropzone: {
@@ -263,7 +263,7 @@ class TorrentsPage extends AbstractPage {
                 acceptedFiles: '.torrent',
                 maxFilesize: 1,
 
-                dictInvalidFileType: this.translator.translate('error.notATorrent'),
+                dictInvalidFileType: t('error.notATorrent'),
             }
         });
     }
@@ -274,14 +274,14 @@ class TorrentsPage extends AbstractPage {
         textareaEl.setAttribute('placeholder', 'magnet:?xt=urn:btih:...\nmagnet:?xt=urn:btih:...');
 
         this.ui.showModal({
-            title: 'torrents.magnetModal.title',
-            subtitle: 'torrents.magnetModal.subtitle',
+            title: t('torrents.magnetModal.title'),
+            subtitle: t('torrents.magnetModal.subtitle'),
             content: textareaEl,
             controls: [{
-                label: 'common.cancel',
+                label: t('common.cancel'),
                 autofocus: true,
             }, {
-                label: 'torrents.add',
+                label: t('torrents.add'),
                 primary: true,
                 callback: noParallelRun(async () => {
                     const magnets = textareaEl.value.split('\n').map(line => line.trim()).filter(line => line.length > 0);
@@ -291,8 +291,8 @@ class TorrentsPage extends AbstractPage {
                     }
                     catch (error) {
                         this.ui.showModal({
-                            title: 'torrents.magnetModal.title',
-                            content: (error as Error).message || this.translate('error.unknownError'),
+                            title: t('torrents.magnetModal.title'),
+                            content: (error as Error).message || t('error.unknownError'),
                             id: 'dialog-error',
                         });
                         throw error;

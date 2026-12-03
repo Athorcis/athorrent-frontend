@@ -36,12 +36,6 @@ class SharingController extends AbstractController
     {
         $view = new PaginatedView($request, $this->sharingRepository, 10, ['user', $this->getUser()], ['path' => 'ASC']);
 
-        $view->addStrings([
-            'sharings.removalConfirmation',
-            'common.cancel',
-            'common.confirm',
-        ]);
-
         return $view;
     }
 

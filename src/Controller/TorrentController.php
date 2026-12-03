@@ -71,20 +71,6 @@ class TorrentController extends AbstractController
             'backend_updating' => $backendUpdating,
             'backend_stopped' => $backendStopped,
             'alert_level' => $alertLevel,
-            '_strings' => [
-                'torrents.addTorrent',
-                'torrents.magnetModal.title',
-                'torrents.magnetModal.subtitle',
-                'torrents.add',
-                'torrents.removalConfirmation',
-                'common.cancel',
-                'common.confirm',
-                'error.unknownError',
-                'error.notATorrent',
-                'error.fileTooBig',
-                'error.serverError',
-                'error.title',
-            ],
         ]);
     }
 

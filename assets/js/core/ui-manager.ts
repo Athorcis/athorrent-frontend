@@ -1,4 +1,4 @@
-import {Translator} from './translator';
+import {t} from './translator';
 import {on} from "./events";
 
 interface ModalControl {
@@ -20,7 +20,7 @@ export class UiManager {
 
     private modalTemplate: HTMLTemplateElement;
 
-    constructor(private translator: Translator) {
+    constructor() {
         const modalTemplate = document.querySelector<HTMLTemplateElement>('#template-modal');
 
         if (modalTemplate) {
@@ -110,7 +110,7 @@ export class UiManager {
 
         const fragment: DocumentFragment = this.modalTemplate.content.cloneNode(true) as DocumentFragment;
 
-        fragment.querySelector('.modal-title')!.textContent = this.translator.translate(title);
+        fragment.querySelector('.modal-title')!.textContent = title;
 
         const modalBodyEl = fragment.querySelector('.modal-body')!;
 
@@ -124,7 +124,7 @@ export class UiManager {
         if (subtitle) {
             const subtitleEL = document.createElement('p');
             subtitleEL.classList.add('modal-subtitle');
-            subtitleEL.textContent = this.translator.translate(subtitle);
+            subtitleEL.textContent = subtitle;
 
             fragment.querySelector('header')!.append(subtitleEL);
         }
@@ -141,7 +141,7 @@ export class UiManager {
 
             for (const {label, primary = false, autofocus = false, callback} of controls) {
                 const controlEl = document.createElement('button');
-                controlEl.textContent = this.translator.translate(label);
+                controlEl.textContent = label;
 
                 if (autofocus) {
                     controlEl.autofocus = true;
@@ -240,7 +240,7 @@ export class UiManager {
             content: options.content ?? options.value,
             id: options.id,
             controls: [{
-                label: 'common.copy',
+                label: t('common.copy'),
                 primary: true,
                 callback: () => navigator.clipboard.writeText(options.value),
             }],
@@ -254,8 +254,7 @@ export class UiManager {
      * Rejects if `onConfirm` throws.
      */
     confirm(
-        key: string,
-        parameters: Record<string, string> = {},
+        message: string,
         onConfirm?: () => void | PromiseLike<void>,
     ): Promise<boolean> {
         return new Promise((resolve, reject) => {
@@ -269,13 +268,13 @@ export class UiManager {
             };
 
             const modal = this.prepareModal({
-                title: 'common.confirm',
-                content: this.translator.translate(key, parameters),
+                title: t('common.confirm'),
+                content: message,
                 id: 'dialog-confirm',
                 controls: [
-                    { label: 'common.cancel', autofocus: true },
+                    { label: t('common.cancel'), autofocus: true },
                     {
-                        label: 'common.confirm',
+                        label: t('common.confirm'),
                         primary: true,
                         callback: async () => {
                             try {

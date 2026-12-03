@@ -9,11 +9,10 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ViewEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 readonly class ViewListener implements EventSubscriberInterface
 {
-    public function __construct(private TranslatorInterface $translator, private Renderer $renderer)
+    public function __construct(private Renderer $renderer)
     {
     }
 
@@ -36,7 +35,7 @@ readonly class ViewListener implements EventSubscriberInterface
                 return;
             }
 
-            $data = $result->render($request, $this->translator, $this->renderer);
+            $data = $result->render($request, $this->renderer);
         }
         elseif ($result === null || is_array($result)) {
             $data = $result;
@@ -56,7 +55,7 @@ readonly class ViewListener implements EventSubscriberInterface
         $result = $event->getControllerResult();
 
         if ($result instanceof View) {
-            $response = new Response($result->render($event->getRequest(), $this->translator, $this->renderer));
+            $response = new Response($result->render($event->getRequest(), $this->renderer));
         }
         elseif (is_array($result)) {
             $response = new JsonResponse($result);

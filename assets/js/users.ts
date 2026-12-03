@@ -3,6 +3,7 @@ import {AbstractPage} from './core/abstract-page';
 import {Application} from './core/application';
 import {on} from './core/events';
 import {noParallelRun} from './core/utils';
+import {t} from './core/translator';
 
 class UsersPage extends AbstractPage {
 
@@ -26,8 +27,7 @@ class UsersPage extends AbstractPage {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'users.deletionConfirmation',
-            { user: this.getUserName(target) },
+            t('users.deletionConfirmation', { user: this.getUserName(target) }),
             async () => {
                 await this.sendRequest('removeUser', {
                     userId: this.getUserId(target)
@@ -43,8 +43,7 @@ class UsersPage extends AbstractPage {
         let password: string | undefined;
 
         const confirmed = await this.confirm(
-            'users.passwordResetConfirmation',
-            { user: this.getUserName(target) },
+            t('users.passwordResetConfirmation', { user: this.getUserName(target) }),
             async () => {
                 const data = await this.sendRequest<{password: string}>('resetUserPassword', {
                     userId: this.getUserId(target)
@@ -56,7 +55,7 @@ class UsersPage extends AbstractPage {
 
         if (confirmed && password) {
             this.ui.showCopyableModal({
-                title: 'users.newPasswordModalTitle',
+                title: t('users.newPasswordModalTitle'),
                 value: password,
                 id: 'dialog-new-password',
             });
