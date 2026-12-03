@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Athorrent\Utils\Search;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -85,8 +86,15 @@ class JackettApi
 {
     private ?Cookie $authCookie = null;
 
-    public function __construct(private readonly HttpClientInterface $http)
-    {
+    public function __construct(
+        private readonly HttpClientInterface $http,
+        #[Autowire('%env(JACKETT_ORIGIN)%')]
+        private readonly string $origin,
+        #[Autowire('%env(JACKET_ADMIN_PASSWORD)%')]
+        private readonly string $adminPassword,
+        #[Autowire('%env(JACKET_API_KEY)%')]
+        private readonly string $apiKey,
+    ) {
     }
 
     /**
@@ -94,13 +102,13 @@ class JackettApi
      */
     protected function sendRequest(string $method, string $path, array $options = []): ResponseInterface
     {
-        return $this->http->request($method, $_ENV['JACKETT_ORIGIN'] . $path, $options);
+        return $this->http->request($method, $this->origin . $path, $options);
     }
 
     protected function login(): Cookie
     {
         $response = $this->sendRequest('POST', '/UI/Dashboard', [
-            'body' => ['password' => $_ENV['JACKET_ADMIN_PASSWORD']],
+            'body' => ['password' => $this->adminPassword],
             'max_redirects' => 0,
         ]);
 
@@ -132,7 +140,7 @@ class JackettApi
     protected function queryExternalApi(string $method, string $path, array $options = []): ResponseInterface
     {
         return $this->sendRequest($method, $path, array_merge_recursive($options, [
-            'query' => ['apikey' => $_ENV['JACKET_API_KEY']],
+            'query' => ['apikey' => $this->apiKey],
         ]));
     }
 

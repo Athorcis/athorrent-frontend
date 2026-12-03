@@ -6,6 +6,7 @@ namespace Athorrent\Backend;
 
 use Athorrent\Database\Entity\User;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -16,6 +17,8 @@ class BackendManagerProxy
     public function __construct(
         private readonly HttpClientInterface $http,
         private readonly LoggerInterface $logger,
+        #[Autowire('%env(BACKEND_MANAGER_HOST)%')]
+        private readonly string $backendManagerHost,
     ) {
     }
 
@@ -30,7 +33,7 @@ class BackendManagerProxy
     protected function request(string $method, string $path, array $options = []): void
     {
         try {
-            $response = $this->http->request($method, sprintf('http://%s:8080', $_ENV['BACKEND_MANAGER_HOST']) . $path, $options);
+            $response = $this->http->request($method, sprintf('http://%s:8080', $this->backendManagerHost) . $path, $options);
             $response->getHeaders(); // response is lazy so to get errors we need to access it
         }
         catch (TransportExceptionInterface $e) {

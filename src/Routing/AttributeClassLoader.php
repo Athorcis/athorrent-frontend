@@ -7,6 +7,7 @@ namespace Athorrent\Routing;
 use ReflectionClass;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Routing\AttributeRouteControllerLoader;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\RouteCollection;
 
@@ -15,9 +16,13 @@ class AttributeClassLoader extends AttributeRouteControllerLoader
     /**
      * @param string[] $locales
      */
-    public function __construct(private readonly array $locales, private readonly string $defaultLocale)
-    {
-        parent::__construct($_ENV['APP_ENV']);
+    public function __construct(
+        private readonly array $locales,
+        private readonly string $defaultLocale,
+        #[Autowire('%kernel.environment%')]
+        private readonly string $environment,
+    ) {
+        parent::__construct($this->environment);
     }
 
     /**

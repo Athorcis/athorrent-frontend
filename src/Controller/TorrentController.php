@@ -14,6 +14,7 @@ use Athorrent\View\ViewType;
 use Exception;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpClient\Exception\ClientException;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -28,8 +29,11 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[Route(path: '/user/torrents', name: 'torrents_')]
 class TorrentController extends AbstractController
 {
-    public function __construct(private readonly LoggerInterface $logger)
-    {
+    public function __construct(
+        private readonly LoggerInterface $logger,
+        #[Autowire('%kernel.environment%')]
+        private readonly string $environment,
+    ) {
     }
 
     /**
@@ -222,7 +226,7 @@ class TorrentController extends AbstractController
             return;
         }
 
-        if (($_ENV['APP_ENV'] ?? '') === 'test') {
+        if ($this->environment === 'test') {
             $torrentManager->setDownloadLimit($downloadLimit);
         }
     }
