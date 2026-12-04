@@ -2079,13 +2079,8 @@ __metadata:
 
 "@symfony/ux-translator@file:vendor/symfony/ux-translator/assets::locator=athorrent-frontend%40workspace%3A.":
   version: 3.8.0
-  resolution: "@symfony/ux-translator@file:vendor/symfony/ux-translator/assets#vendor/symfony/ux-translator/assets::hash=735833&locator=athorrent-frontend%40workspace%3A."
-  peerDependencies:
-    intl-messageformat: ^10.5.11
-  peerDependenciesMeta:
-    intl-messageformat:
-      optional: false
-  checksum: 10/3ca762082df823ae9b9caf7df1b91abb187445618e827818e5dc2d47c24d388e14ca0aa2759b471127ba38c1a717c66e36ad16569df52624249cf2b7958ca863
+  resolution: "@symfony/ux-translator@file:vendor/symfony/ux-translator/assets#vendor/symfony/ux-translator/assets::hash=a71fea&locator=athorrent-frontend%40workspace%3A."
+  checksum: 10/4896338277db8980631b0b2bd477818c45c0d62628accc133760ff46efad0a9468648700c67d7f30f6e3cb6f1534b8c49567c9fa3ea5294344e609ae92bf7074
   languageName: node
   linkType: hard
 
@@ -2953,7 +2948,7 @@ __metadata:
     intl-messageformat: "npm:^10.5.11"
     jiti: "npm:^2.7.0"
     postcss: "npm:^8.5.33"
-    postcss-loader: "npm:^8.2.1"
+    postcss-loader: "npm:^8.2.2"
     postcss-media-minmax: "npm:^5.0.0"
     sass-embedded: "npm:^1.108.2"
     sass-loader: "npm:^17.1.0"
@@ -4896,9 +4891,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-loader@npm:^8.2.1":
-  version: 8.2.1
-  resolution: "postcss-loader@npm:8.2.1"
+"postcss-loader@npm:^8.2.2":
+  version: 8.2.2
+  resolution: "postcss-loader@npm:8.2.2"
   dependencies:
     cosmiconfig: "npm:^9.0.0"
     jiti: "npm:^2.5.1"
@@ -4912,7 +4907,7 @@ __metadata:
       optional: true
     webpack:
       optional: true
-  checksum: 10/e8fbae55198fc3baa859a1b504621fe01918510f6b21bd124f6d4467687e5efcbe2f5eaa530377c8fd68c8fda93823592e9d6f7295daa3a5ef4d124c012192e2
+  checksum: 10/8d0949df9e03ba1b6c3aa61acbb02366ebe2935a5ffcc75e61033a02c10e5bf6ccb0650aada143da77c7d60259e20fade980914fdc3975e5c7ce21d6918d3f57
   languageName: node
   linkType: hard
 

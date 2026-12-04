@@ -31,7 +31,7 @@
     "intl-messageformat": "^10.5.11",
     "jiti": "^2.7.0",
     "postcss": "^8.5.33",
-    "postcss-loader": "^8.2.1",
+    "postcss-loader": "^8.2.2",
     "postcss-media-minmax": "^5.0.0",
     "sass-embedded": "^1.108.2",
     "sass-loader": "^17.1.0",
