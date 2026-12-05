@@ -36,11 +36,14 @@ security:
                 enable_csrf: true
 
             logout:
-                path: /logout
+                path: logout
                 target: /
+                enable_csrf: true
 
             # https://symfony.com/doc/current/security/impersonating_user.html
-            switch_user: true
+            switch_user:
+                path: switch_user
+                enable_csrf: true
 
             remember_me:
                 secret: '%kernel.secret%'

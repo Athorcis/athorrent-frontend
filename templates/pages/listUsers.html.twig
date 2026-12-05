@@ -34,7 +34,6 @@
         </thead>
         <tbody>
             {% for user in pagination.entities %}
-                {% cache cache_key('user', user) %}
                 <tr class="user" id="user-{{ user.id }}">
                     <td>{{ user.id }}</td>
                     <td class="user-name text-left">{{ user.username }}</td>
@@ -60,9 +59,7 @@
                     </td>
                     <td class="text-right user-buttons">
                         {% if user.id != userId %}
-                            <a class="button icon-only user-switch" href="{{ path('files_listFiles', { _switch_user: user.username }) }}" aria-label="{{ 'users.switch'|trans }}">
-                                {{ icon('eye') }}
-                            </a>
+                            {{ impersonation_button(icon('eye'), user.username, path('files_listFiles'), { class: 'button icon-only user-switch', 'aria-label': 'users.switch'|trans }) }}
                         {%- endif -%}
 
                         <button class="icon-only user-reset-password" aria-label="{{ 'users.resetPassword'|trans }}">
@@ -75,7 +72,6 @@
                         </button>
                     </td>
                 </tr>
-                {% endcache %}
             {% endfor %}
         </tbody>
     </table>

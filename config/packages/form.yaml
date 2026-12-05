@@ -10,3 +10,5 @@ framework:
             - submit
             - authenticate
             - xhr
+            - logout
+            - switch_user

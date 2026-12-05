@@ -5,3 +5,11 @@ _security:
 
 login_check:
     path: /login_check
+
+logout:
+    path: /logout
+    methods: [POST]
+
+switch_user:
+    path: /switch-user
+    methods: [POST]
