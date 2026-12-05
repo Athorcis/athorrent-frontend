@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class DefaultController extends AbstractController
 {
@@ -21,9 +22,11 @@ class DefaultController extends AbstractController
     }
 
     #[Route(path: '/login', methods: 'GET')]
-    public function login(Request $request): Response|View
+    public function login(Request $request, AuthenticationUtils $authenticationUtils): Response|View
     {
-        if ($this->isGranted('ROLE_USER')) {
+        $reauthenticationAttribute = $authenticationUtils->getReAuthenticationAttribute();
+
+        if ($this->isGranted('ROLE_USER') && $reauthenticationAttribute === null) {
             return $this->redirectToRoute('files_listFiles');
         }
 
