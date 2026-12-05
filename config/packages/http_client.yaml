@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema.json
+http_client:
+    scoped_clients:
+        jackett.client:
+            base_uri: '%env(JACKETT_ORIGIN)%'
+        backend_manager.client:
+            base_uri: 'http://%env(BACKEND_MANAGER_HOST)%:8080'
