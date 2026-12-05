@@ -15,6 +15,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
@@ -23,8 +24,11 @@ use function React\Async\async;
 #[AsCommand(name: 'backend-manager:run')]
 class BackendManagerCommand extends Command
 {
-    public function __construct(private readonly BackendManager $backendManager)
-    {
+    public function __construct(
+        private readonly BackendManager $backendManager,
+        #[Autowire('%env(BACKEND_MANAGER_SECRET)%')]
+        private readonly string $backendManagerSecret,
+    ) {
         parent::__construct();
     }
 
@@ -63,6 +67,14 @@ class BackendManagerCommand extends Command
     protected function handleRequest(ServerRequestInterface $request): Response
     {
         $path = $request->getUri()->getPath();
+
+        if ($this->backendManagerSecret === '') {
+            return Response::json(['status' => 'error', 'message' => 'Backend manager secret is not configured'])->withStatus(503);
+        }
+
+        if (!hash_equals($this->backendManagerSecret, $request->getHeaderLine('X-API-Key'))) {
+            return Response::json(['status' => 'error', 'message' => 'Unauthorized'])->withStatus(401);
+        }
 
         try {
             if ($path === '/healthz' && $request->getMethod() === 'GET') {

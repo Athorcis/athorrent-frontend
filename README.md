@@ -49,11 +49,17 @@ At minimum, set:
 | --- | --- |
 | `APP_SECRET` | Random secret string for Symfony (required) |
 | `BACKEND_DOCKER_MOUNT_SRC` | Absolute host path to `var/user` (bind mount for user data) |
+| `BACKEND_MANAGER_SECRET` | Shared random key for requests between the app and backend manager (required) |
+
+Use the same randomly generated value for the app and backend manager. Generate
+one with `openssl rand -hex 32`. Do not commit the value. In production, provide
+the secret to both containers through the deployment's secret management.
 
 Example on Windows:
 
 ```dotenv
 APP_SECRET=change-me-to-a-random-string
+BACKEND_MANAGER_SECRET=change-me-to-a-random-key
 BACKEND_DOCKER_MOUNT_SRC=C:/Users/you/athorrent-frontend/var/user
 ```
 
@@ -61,6 +67,7 @@ Example on Linux or macOS:
 
 ```dotenv
 APP_SECRET=change-me-to-a-random-string
+BACKEND_MANAGER_SECRET=change-me-to-a-random-key
 BACKEND_DOCKER_MOUNT_SRC=/home/you/athorrent-frontend/var/user
 ```
 
