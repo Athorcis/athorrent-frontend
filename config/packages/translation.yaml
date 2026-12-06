@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schema.json
 framework:
     default_locale: fr
-    enabled_locales: '%app.locales%'
+    enabled_locales: [fr, en]
 
 translation:
     default_path: '%kernel.project_dir%/translations'

@@ -17,7 +17,7 @@ class AttributeClassLoader extends AttributeRouteControllerLoader
      * @param string[] $locales
      */
     public function __construct(
-        #[Autowire('%app.locales%')]
+        #[Autowire('%kernel.enabled_locales%')]
         private readonly array $locales,
         #[Autowire('%kernel.default_locale%')]
         private readonly string $defaultLocale,
