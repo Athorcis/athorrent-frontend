@@ -51,7 +51,7 @@ export function pathWithoutLocale(urlOrPath: string): string {
 }
 
 export function resetTestData() {
-    cy.request('POST', '/tests/reset-data').then((response) => {
+    cy.request('POST', '/tests/reset-data').then(response => {
         expect(response.status).to.eq(HTTP_OK);
     });
 }

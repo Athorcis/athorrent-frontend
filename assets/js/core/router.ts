@@ -1,14 +1,13 @@
 import {
     HttpClient,
     Request,
-    newHttpClient
+    newHttpClient,
 } from 'typescript-http-client';
-import {createAbortablePromise, stringifyParams, toQueryString} from './utils';
+import { createAbortablePromise, stringifyParams, toQueryString } from './utils';
 
 type RequestOptions = ConstructorParameters<typeof Request>[1];
 
 export class Router {
-
     private readonly http: HttpClient;
 
     constructor(private routes: Routes, private routeParameters: Params) {
@@ -25,8 +24,7 @@ export class Router {
 
         return createAbortablePromise(
             this.http.executeForResponse<ApiResponse<R>>(request).then(response => {
-
-                const {body}: {body: ApiResponse<R>|null} = response;
+                const { body }: { body: ApiResponse<R> | null } = response;
 
                 if (body) {
                     if (body.status === 'success') {
@@ -40,7 +38,7 @@ export class Router {
                     throw new Error(body.error ?? body.code ?? '');
                 }
 
-                throw new Error('response without a body')
+                throw new Error('response without a body');
             }),
             () => request.abort(),
         );
@@ -52,10 +50,9 @@ export class Router {
     }
 
     protected prepareUrl(route: Route, params: Params): string {
-
         params = {
             _locale: this.routeParameters['_locale'] as string,
-            ...params
+            ...params,
         };
 
         return route.pattern.replace(/{(_?[A-Za-z]+)}/g, (match, name) => {
@@ -64,7 +61,8 @@ export class Router {
             if (params.hasOwnProperty(name)) {
                 result = params[name] as string;
                 delete params[name];
-            } else {
+            }
+            else {
                 result = match;
             }
 
@@ -76,8 +74,8 @@ export class Router {
         const options: RequestOptions = {
             method,
             headers: {
-                'X-Requested-With': 'XMLHttpRequest'
-            }
+                'X-Requested-With': 'XMLHttpRequest',
+            },
         };
 
         if (method === 'GET') {
@@ -104,7 +102,6 @@ export class Router {
     }
 
     protected getRoute(name: string): Route {
-
         let prefixId = this.routeParameters['_prefixId'] as string;
 
         if (!this.routes.hasOwnProperty(name)) {

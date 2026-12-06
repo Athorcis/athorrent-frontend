@@ -1,5 +1,5 @@
-import {DEFAULT_PASSWORD, DEFAULT_USERNAME, uploadFile} from "../support/commands";
-import {createAltUser, pathWithLocale, resetTestData} from "../support/utils";
+import { DEFAULT_PASSWORD, DEFAULT_USERNAME, uploadFile } from '../support/commands';
+import { createAltUser, pathWithLocale, resetTestData } from '../support/utils';
 
 describe('user-management', () => {
     beforeEach(() => {

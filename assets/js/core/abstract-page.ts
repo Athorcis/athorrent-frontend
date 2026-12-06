@@ -1,10 +1,9 @@
-import {DataManager} from './data-manager';
-import {UiManager} from './ui-manager';
-import {SecurityManager} from "./security-manager";
-import {RouterProvider} from "./application";
+import { DataManager } from './data-manager';
+import { UiManager } from './ui-manager';
+import { SecurityManager } from './security-manager';
+import { RouterProvider } from './application';
 
 export abstract class AbstractPage extends DataManager {
-
     protected ui!: UiManager;
 
     protected securityManager!: SecurityManager;

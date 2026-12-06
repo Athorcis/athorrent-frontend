@@ -45,7 +45,8 @@ export function setAsyncInterval(
 
     if (delayMs === 0) {
         void tick();
-    } else {
+    }
+    else {
         timeoutId = window.setTimeout(() => {
             void tick();
         }, delayMs);
@@ -116,7 +117,8 @@ export function noParallelRun<A extends unknown[]>(
 
         try {
             await fn(...args);
-        } finally {
+        }
+        finally {
             running = false;
         }
     };

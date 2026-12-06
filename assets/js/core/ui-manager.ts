@@ -1,23 +1,22 @@
-import {t} from './translator';
-import {on} from "./events";
+import { t } from './translator';
+import { on } from './events';
 
 interface ModalControl {
     label: string;
     primary?: boolean;
     autofocus?: boolean;
-    callback?: () => (void|PromiseLike<void>);
+    callback?: () => (void | PromiseLike<void>);
 }
 
 interface ModalOptions {
     title: string;
     subtitle?: string;
-    content: string|HTMLElement;
+    content: string | HTMLElement;
     controls?: ModalControl[];
     id?: string;
 }
 
 export class UiManager {
-
     private modalTemplate: HTMLTemplateElement;
 
     constructor() {
@@ -67,12 +66,13 @@ export class UiManager {
         const toggleSidebar = () => {
             if (document.body.classList.contains('sidebar-open')) {
                 closeSidebar();
-            } else {
+            }
+            else {
                 openSidebar();
             }
         };
 
-        on(document, 'click', '.menu-burger-button', (event) => {
+        on(document, 'click', '.menu-burger-button', event => {
             event.preventDefault();
             toggleSidebar();
         });
@@ -87,13 +87,13 @@ export class UiManager {
             }
         });
 
-        document.addEventListener('keydown', (event) => {
+        document.addEventListener('keydown', event => {
             if (event.key === 'Escape') {
                 closeSidebar();
             }
         });
 
-        mobileQuery.addEventListener('change', (event) => {
+        mobileQuery.addEventListener('change', event => {
             if (!event.matches) {
                 closeSidebar();
             }
@@ -139,7 +139,7 @@ export class UiManager {
             const controlsEL = document.createElement('div');
             controlsEL.className = 'modal-controls';
 
-            for (const {label, primary = false, autofocus = false, callback} of controls) {
+            for (const { label, primary = false, autofocus = false, callback } of controls) {
                 const controlEl = document.createElement('button');
                 controlEl.textContent = label;
 
@@ -181,13 +181,13 @@ export class UiManager {
             modal.appendChild(controlsEL);
         }
 
-        modal.addEventListener('cancel', (event) => {
+        modal.addEventListener('cancel', event => {
             if (modal.ariaBusy === 'true') {
                 event.preventDefault();
             }
         });
 
-        modal.addEventListener('click', (e) => {
+        modal.addEventListener('click', e => {
             const target = e.target as HTMLElement;
 
             if (target.closest('.close') && modal.ariaBusy !== 'true') {
