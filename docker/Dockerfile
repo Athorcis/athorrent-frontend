@@ -20,7 +20,7 @@ FROM docker.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a101873
 
 FROM docker.io/composer:2.11.2@sha256:919efe8e62179c71dfd31fad035fd671fe7454211c6b2aa30a10af0ab4acedba AS composer
 
-FROM docker.io/node:26.13.1-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS node
+FROM docker.io/node:26.13.1-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS node
 
 ARG YARN_SWITCH_VERSION
 ARG YARN_SWITCH_SHA256
