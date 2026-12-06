@@ -51,7 +51,7 @@ security:
                 always_remember_me: false
                 secure: true
 
-            login_throttling: true
+            login_throttling: null
 
     # Note: Only the *first* matching rule is applied
     access_control:
@@ -60,9 +60,3 @@ security:
 
     role_hierarchy:
         ROLE_ADMIN: [ROLE_USER, ROLE_ALLOWED_TO_SWITCH]
-
-when@test:
-    security:
-        firewalls:
-            main:
-                login_throttling: false
