@@ -1,5 +1,6 @@
 import eslint from '@eslint/js';
 import globals from 'globals';
+import stylistic from '@stylistic/eslint-plugin';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -8,6 +9,18 @@ export default tseslint.config(
     },
     eslint.configs.recommended,
     tseslint.configs.recommended,
+    stylistic.configs.customize({
+        indent: 4,
+        quotes: 'single',
+        semi: true,
+        commaDangle: 'always-multiline',
+    }),
+    {
+        rules: {
+            '@stylistic/arrow-parens': ['error', 'as-needed'],
+            '@stylistic/no-multiple-empty-lines': ['error', { maxBOF: 1 }],
+        },
+    },
     {
         files: ['**/*.ts'],
         languageOptions: {

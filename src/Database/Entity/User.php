@@ -37,6 +37,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
     #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private int $id;
 
+    /** @var non-empty-string */
     #[NotBlank]
     #[Length(max: 32)]
     #[ORM\Column(length: 32)]
@@ -92,17 +93,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
         return $this->id;
     }
 
+    /**
+     * @return non-empty-string
+     */
     public function getUserIdentifier(): string
     {
-        // @phpstan-ignore return.type
         return $this->username;
     }
 
+    /**
+     * @return non-empty-string
+     */
     public function getUsername(): string
     {
         return $this->username;
     }
 
+    /**
+     * @param non-empty-string $username
+     */
     public function setUsername(string $username): void
     {
         $this->username = $username;

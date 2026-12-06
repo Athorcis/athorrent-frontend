@@ -1,7 +1,7 @@
-@use "vars" as *;
+@use 'vars' as *;
 
-@use "base";
-@use "components/jumbotron";
+@use 'base';
+@use 'components/jumbotron';
 
 main {
     padding: 0;

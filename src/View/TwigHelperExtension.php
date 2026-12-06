@@ -14,11 +14,12 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Http\AccessMapInterface;
 use Symfony\UX\Icons\IconRendererInterface;
 use Twig\Extension\AbstractExtension;
+use Twig\Markup;
 use Twig\TwigFunction;
 
 class TwigHelperExtension extends AbstractExtension
 {
-    /** @var array<string, string> */
+    /** @var array<string, Markup> */
     private array $iconCache = [];
 
     /** @var array<string, NumberFormatter> */
@@ -52,11 +53,11 @@ class TwigHelperExtension extends AbstractExtension
     /**
      * @param array<string, bool|string> $attributes
      */
-    public function renderIcon(string $name, array $attributes = []): string
+    public function renderIcon(string $name, array $attributes = []): Markup
     {
         $cacheKey = $name . "\0" . json_encode($attributes, JSON_THROW_ON_ERROR);
 
-        return $this->iconCache[$cacheKey] ??= $this->iconRenderer->renderIcon($name, $attributes);
+        return $this->iconCache[$cacheKey] ??= new Markup($this->iconRenderer->renderIcon($name, $attributes), 'UTF-8', ['html']);
     }
 
     public function getFileIcon(UserFilesystemEntry $value): string

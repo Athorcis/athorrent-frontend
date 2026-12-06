@@ -10,6 +10,7 @@ use Athorrent\Database\Repository\UserRepository;
 use Athorrent\Database\Type\UserRole;
 use Athorrent\Filesystem\FileUtils;
 use Doctrine\ORM\EntityManagerInterface;
+use InvalidArgumentException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Validator\Exception\ValidationFailedException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -31,6 +32,10 @@ readonly class UserManager
      */
     public function createUser(string $username, string $password, mixed $roles, ?string $clientIp = null): void
     {
+        if ($username === '') {
+            throw new InvalidArgumentException('Username cannot be empty.');
+        }
+
         if (!is_array($roles)) {
             $roles = [$roles];
         }
