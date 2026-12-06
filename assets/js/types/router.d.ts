@@ -1,5 +1,5 @@
 
-type Params = Record<string, string|string[]>;
+type Params = Record<string, string | string[]>;
 
 interface Route {
     name: string;
@@ -17,7 +17,7 @@ interface Routes {
 }
 
 
-interface Abortable { abort(): void; }
+interface Abortable { abort(): void }
 type AbortablePromise<T> = Promise<T> & Abortable;
 
 interface ApiSuccessResponse<T> {

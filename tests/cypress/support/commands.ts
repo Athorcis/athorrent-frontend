@@ -1,18 +1,17 @@
-import {getLocale, pathWithLocale} from "./utils";
+import { getLocale, pathWithLocale } from './utils';
 
 export const DEFAULT_USERNAME = 'admin';
 export const DEFAULT_PASSWORD = 'test';
 
-export {ALT_USERNAME, ALT_PASSWORD} from "./utils";
+export { ALT_USERNAME, ALT_PASSWORD } from './utils';
 
 Cypress.Commands.add('elementExists', function (selector: string) {
-    cy.get('body').then(($body) => {
+    cy.get('body').then($body => {
         return $body.find(selector).length > 0;
-    })
+    });
 });
 
 Cypress.Commands.add('login', function (username: string = DEFAULT_USERNAME, password: string = DEFAULT_PASSWORD) {
-
     cy.session([username, password, getLocale()], () => {
         cy.visit(pathWithLocale('/login'));
 
@@ -27,8 +26,8 @@ Cypress.Commands.add('login', function (username: string = DEFAULT_USERNAME, pas
                 if (!exists) {
                     throw new Error('Login failed');
                 }
-            })
-        }
+            });
+        },
     });
 });
 
@@ -45,7 +44,6 @@ Cypress.Commands.add('logout', function (logoutButtonSelector?: string) {
 });
 
 Cypress.Commands.add('dropdownItem', function (selector: string, parentSelector: string, skipOpen = false) {
-
     if (!skipOpen) {
         cy.get(`${parentSelector} [popovertarget]:has(+ .dropdown-menu)`).click();
     }
@@ -94,7 +92,6 @@ export function uploadFiles(paths: string[], relativePaths: string[] = [], asDir
     cy.intercept('POST', pathWithLocale('/user/files*')).as('uploadFile');
 
     cy.get('.dz-hidden-input').selectFile(paths.map((path, index) => {
-
         return {
             contents: path,
             fileName: relativePaths[index] ?? getBasename(path),

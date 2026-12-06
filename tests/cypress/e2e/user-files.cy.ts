@@ -1,5 +1,5 @@
-import {getFileSelector, uploadFile, uploadFiles} from "../support/commands";
-import {pathWithLocale, resetTestData} from "../support/utils";
+import { getFileSelector, uploadFile, uploadFiles } from '../support/commands';
+import { pathWithLocale, resetTestData } from '../support/utils';
 
 const PLAY_WAIT = 1500;
 const PLAY_MIN_DURATION = 1;
@@ -10,15 +10,15 @@ const CHUNKED_FILE_SIZE = 8 * 1024 * 1024 + 1024;
 const CHUNKED_FILE_FILLER = 0x65;
 
 function waitForPlayerStart(selector: string) {
-    cy.get(selector).then(async ($media) => {
+    cy.get(selector).then(async $media => {
         const media = $media[0] as HTMLMediaElement;
 
         if (!media.paused && !media.ended) {
             return;
         }
 
-        return new Promise<void>((resolve) => {
-            media.addEventListener('playing', () => resolve(), {once: true});
+        return new Promise<void>(resolve => {
+            media.addEventListener('playing', () => resolve(), { once: true });
         });
     });
 }
@@ -41,7 +41,7 @@ function pausePlayerAndAssertElapsed(mediaSelector: string) {
     cy.get('media-controls-content media-play-button')
         .click();
 
-    cy.get(mediaSelector).should(($el) => {
+    cy.get(mediaSelector).should($el => {
         const media = $el[0] as HTMLMediaElement;
 
         expect(media.paused).to.eq(true);
@@ -68,7 +68,7 @@ describe('user-files', () => {
     });
 
     it('should allow file upload', () => {
-        const { basename, selector } = uploadFile('cypress/fixtures/files/test.txt')
+        const { basename, selector } = uploadFile('cypress/fixtures/files/test.txt');
 
         cy.get(`${selector} > .file-name`).should('contain', basename);
         cy.get(`${selector} > .file-size`).should('contain', '13 B');
@@ -93,7 +93,7 @@ describe('user-files', () => {
         cy.get(`${selector} > .file-name`).should('contain', basename);
 
         cy.dropdownItem('.download-file', selector).click();
-        cy.readFile(`cypress/downloads/${basename}`, null).should((downloaded) => {
+        cy.readFile(`cypress/downloads/${basename}`, null).should(downloaded => {
             const buffer = Cypress.Buffer.from(downloaded as ArrayBuffer);
 
             expect(buffer.length).to.eq(fileSize);
@@ -115,12 +115,11 @@ describe('user-files', () => {
     });
 
     it('should allow multiple files upload', () => {
-
         uploadFiles(['cypress/fixtures/files/test.txt', 'cypress/fixtures/files/test.txt'], ['a.txt', 'b.txt']);
     });
 
     it('should handle text', () => {
-        const { basename, selector } = uploadFile('cypress/fixtures/files/test.txt')
+        const { basename, selector } = uploadFile('cypress/fixtures/files/test.txt');
         const CONTENT = 'Hello world!\n';
 
         cy.dropdownItem('.display-file', selector).click();
@@ -129,7 +128,7 @@ describe('user-files', () => {
     });
 
     it('should handle image', () => {
-        const { basename, selector } = uploadFile('cypress/fixtures/files/test.png')
+        const { basename, selector } = uploadFile('cypress/fixtures/files/test.png');
 
         cy.dropdownItem('.download-file', selector).invoke('attr', 'href').then(href => {
             cy.dropdownItem('.display-file', selector, true).click();
@@ -140,7 +139,7 @@ describe('user-files', () => {
     });
 
     it('should handle audio', () => {
-        const { basename, selector } = uploadFile('cypress/fixtures/files/test.mp3')
+        const { basename, selector } = uploadFile('cypress/fixtures/files/test.mp3');
 
         cy.dropdownItem('.play-file', selector).click();
         cy.get('h1').should('have.text', basename);
@@ -149,7 +148,7 @@ describe('user-files', () => {
     });
 
     it('should handle video', () => {
-        const { basename, selector } = uploadFile('cypress/fixtures/files/test.mp4')
+        const { basename, selector } = uploadFile('cypress/fixtures/files/test.mp4');
 
         cy.dropdownItem('.play-file', selector).click();
         cy.get('h1').should('have.text', basename);
@@ -186,5 +185,5 @@ describe('user-files', () => {
 
     // @TODO check directory upload
 
-    //@TODO check inner directories
+    // @TODO check inner directories
 });

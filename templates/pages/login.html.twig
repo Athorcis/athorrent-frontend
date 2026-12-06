@@ -1,6 +1,6 @@
 {% extends 'skeleton.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} - {{ 'login.title'|trans }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} - {{ (reauthentication ? 'login.reauthenticationTitle' : 'login.title')|trans }}{% endblock %}
 
 {% block stylesheets %}
     {{ encore_entry_link_tags('login') }}
@@ -16,7 +16,7 @@
     {% endif %}
 
     <div class="form-box">
-        <h1>{{ 'login.title'|trans }}</h1>
+        <h1>{{ (reauthentication ? 'login.reauthenticationTitle' : 'login.title')|trans }}</h1>
         {{ form(form) }}
     </div>
 {% endblock %}

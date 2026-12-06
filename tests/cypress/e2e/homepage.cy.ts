@@ -1,8 +1,7 @@
-import {DEFAULT_PASSWORD, DEFAULT_USERNAME, getLogoutButton} from "../support/commands";
-import {pathWithLocale} from "../support/utils";
+import { DEFAULT_PASSWORD, DEFAULT_USERNAME, getLogoutButton } from '../support/commands';
+import { pathWithLocale } from '../support/utils';
 
 describe('homepage', () => {
-
     it('should be accessible', () => {
         cy.visit(pathWithLocale('/'));
 

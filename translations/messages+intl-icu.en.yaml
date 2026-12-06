@@ -76,10 +76,12 @@ home:
 
 login:
     title: Login
+    reauthenticationTitle: Confirm your identity
     username: Username
     password: Password
     remember_me: Remember me
     submit: Login
+    reauthenticate: Confirm
 
 files:
     title: Files

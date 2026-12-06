@@ -1,21 +1,15 @@
+# yaml-language-server: $schema=../schema.json
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
     handle_all_throwables: true
 
-    http_client:
-        scoped_clients:
-            jackett.client:
-                base_uri: '%env(JACKETT_ORIGIN)%'
-            backend_manager.client:
-                base_uri: 'http://%env(BACKEND_MANAGER_HOST)%:8080'
-
     trusted_proxies: '%env(TRUSTED_PROXIES)%'
     trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto']
 
-    # Enables session support. Note that the session will ONLY be started if you read or write from it.
-    # Remove or comment this section to explicitly disable session support.
+    # Note that the session will be started ONLY if you read or write from it.
     session:
+        isolate_attributes: true
         name: SESSION
         handler_id: null
         cookie_secure: auto
@@ -26,21 +20,6 @@ framework:
     php_errors:
         log: true
 
-    rate_limiter:
-        backend_restart:
-            policy: 'sliding_window'
-            limit: 5
-            interval: '10 minutes'
-        sharing_not_found:
-            policy: 'sliding_window'
-            limit: 5
-            interval: '5 minutes'
-
-    property_info:
-        with_constructor_extractor: false
-
 when@test:
     framework:
         test: true
-        session:
-            storage_factory_id: session.storage.factory.mock_file

@@ -1,4 +1,4 @@
-import {HTTP_OK, pathWithLocale} from "./utils";
+import { HTTP_OK, pathWithLocale } from './utils';
 import Chainable = Cypress.Chainable;
 
 export const TEST_DOWNLOAD_LIMIT = 51_200;
@@ -9,21 +9,20 @@ function interceptAddTorrent(path: string, downloadLimit?: number) {
         return;
     }
 
-    cy.intercept('POST', path, (req) => {
+    cy.intercept('POST', path, req => {
         const separator = req.url.includes('?') ? '&' : '?';
         req.url = `${req.url}${separator}downloadLimit=${downloadLimit}`;
     }).as('addTorrents');
 }
 
-function addTorrent(callback: () => void, shouldExist: boolean): Chainable<string|undefined> {
+function addTorrent(callback: () => void, shouldExist: boolean): Chainable<string | undefined> {
     cy.url().should('contain', pathWithLocale('/user/torrents'));
 
     callback();
 
     const res = cy.wait('@addTorrents').then(interception => {
-
         if (interception.response?.statusCode === HTTP_OK) {
-            const {data} = interception.response.body;
+            const { data } = interception.response.body;
             return data.torrentIds?.[0] ?? data.hash ?? null;
         }
 
@@ -56,22 +55,21 @@ function getTorrentElement(id: string) {
     return cy.get('#torrent-' + id);
 }
 
-Cypress.Commands.add('torrentFile', function (filename: string, shouldExist = true, options?: TorrentAddOptions): Chainable<string|undefined> {
+Cypress.Commands.add('torrentFile', function (filename: string, shouldExist = true, options?: TorrentAddOptions): Chainable<string | undefined> {
     return addTorrent(() => {
         submitTorrentFile(filename, options);
     }, shouldExist);
 });
 
-Cypress.Commands.add('torrentMagnet', function (uri: string, shouldExist = true, options?: TorrentAddOptions): Chainable<string|undefined> {
+Cypress.Commands.add('torrentMagnet', function (uri: string, shouldExist = true, options?: TorrentAddOptions): Chainable<string | undefined> {
     return addTorrent(() => {
-        submitMagnetUri(uri, options)
+        submitMagnetUri(uri, options);
     }, shouldExist);
 });
 
 Cypress.Commands.add('torrentStatus', {
     prevSubject: true,
 }, (torrentId: string, status: string) => {
-
     getTorrentElement(torrentId)
         .should('have.class', 'torrent--' + status);
 
@@ -81,7 +79,6 @@ Cypress.Commands.add('torrentStatus', {
 Cypress.Commands.add('torrentClick', {
     prevSubject: true,
 }, (torrentId: string, selector: string) => {
-
     getTorrentElement(torrentId)
         .find(selector)
         .click();
