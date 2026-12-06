@@ -25,14 +25,15 @@ class DefaultController extends AbstractController
     public function login(Request $request, AuthenticationUtils $authenticationUtils): Response|View
     {
         $reauthenticationAttribute = $authenticationUtils->getReAuthenticationAttribute();
+        $isReauthentication = $reauthenticationAttribute !== null;
 
-        if ($this->isGranted('ROLE_USER') && $reauthenticationAttribute === null) {
+        if ($this->isGranted('ROLE_USER') && !$isReauthentication) {
             return $this->redirectToRoute('files_listFiles');
         }
 
-        $form = $this->createForm(LoginType::class);
+        $form = $this->createForm(LoginType::class, null, ['reauthentication' => $isReauthentication]);
         $form->handleRequest($request);
 
-        return new View(ViewType::Page, ['form' => $form]);
+        return new View(ViewType::Page, ['form' => $form, 'reauthentication' => $isReauthentication]);
     }
 }
