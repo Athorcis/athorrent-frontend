@@ -1,5 +1,8 @@
 {
     "extends": "stylelint-config-standard-scss",
+    "plugins": [
+        "@stylistic/stylelint-plugin"
+    ],
     "rules": {
         "at-rule-empty-line-before": null,
         "selector-pseudo-element-colon-notation": null,
@@ -8,6 +11,19 @@
         "scss/double-slash-comment-whitespace-inside": null,
         "selector-class-pattern": null,
         "scss/dollar-variable-empty-line-before": null,
-        "custom-property-empty-line-before": null
+        "custom-property-empty-line-before": null,
+        "@stylistic/scss/block-opening-brace-space-before": "always",
+        "@stylistic/scss/declaration-block-semicolon-space-before": "never",
+        "@stylistic/scss/declaration-colon-space-after": "always-single-line",
+        "@stylistic/scss/declaration-colon-space-before": "never",
+        "@stylistic/scss/function-comma-space-after": "always-single-line",
+        "@stylistic/scss/function-comma-space-before": "never",
+        "@stylistic/scss/indentation": 4,
+        "@stylistic/scss/selector-list-comma-newline-after": "always",
+        "@stylistic/scss/selector-list-comma-newline-before": "never-multi-line",
+        "@stylistic/scss/string-quotes": "single",
+        "@stylistic/scss/no-multiple-whitespaces": true,
+        "@stylistic/scss/value-list-comma-space-after": "always-single-line",
+        "@stylistic/scss/value-list-comma-space-before": "never"
     }
 }

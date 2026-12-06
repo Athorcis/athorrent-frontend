@@ -19,6 +19,7 @@
     "@babel/preset-typescript": "^8.0.7",
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.0.1",
+    "@stylistic/stylelint-plugin": "^6.0.1",
     "@symfony/ux-translator": "file:vendor/symfony/ux-translator/assets#vendor/symfony/ux-translator/assets::hash=735833&locator=athorrent-frontend%40workspace%3A.",
     "@symfony/webpack-encore": "^7.2.1",
     "@types/node": "^26.6.11",
