@@ -13,8 +13,8 @@ declare namespace Cypress {
         dropdownItem(selector: string, parentSelector: string, skipOpen: boolean): Chainable<null>;
         confirmModal(): Chainable<JQuery<HTMLElement>>;
 
-        torrentFile(filename: string, shouldExist?: boolean, options?: TorrentAddOptions): Chainable<string|undefined>;
-        torrentMagnet(uri: string, shouldExist?: boolean, options?: TorrentAddOptions): Chainable<string|undefined>;
+        torrentFile(filename: string, shouldExist?: boolean, options?: TorrentAddOptions): Chainable<string | undefined>;
+        torrentMagnet(uri: string, shouldExist?: boolean, options?: TorrentAddOptions): Chainable<string | undefined>;
         torrentStatus(status: string): Chainable<string>;
         torrentClick(selector: string): Chainable<string>;
     }

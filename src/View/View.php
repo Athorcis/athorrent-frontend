@@ -6,7 +6,6 @@ namespace Athorrent\View;
 
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class View
 {
@@ -59,17 +58,7 @@ class View
         }
     }
 
-    /**
-     * @param list<string> $ids
-     */
-    public function addStrings(array $ids): void
-    {
-        foreach ($ids as $id) {
-            $this->data['_strings'][] = $id;
-        }
-    }
-
-    public function render(Request $request, TranslatorInterface $translator, Renderer $renderer): string
+    public function render(Request $request, Renderer $renderer): string
     {
         $name = $this->name ?? $renderer->getDefaultTemplateName();
 
@@ -78,12 +67,6 @@ class View
         }
 
         $data = $this->data;
-
-        if (isset($data['_strings'])) {
-            foreach ($data['_strings'] as $id) {
-                $data['js_vars']['strings'][$id] = $translator->trans($id);
-            }
-        }
 
         return $renderer->render($this->resolveViewType($request), $name, $data);
     }

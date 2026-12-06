@@ -23,7 +23,7 @@ x-php-base: &php-base
 
 services:
     jackett:
-        image: docker.io/linuxserver/jackett:version-v0.24.3055@sha256:19802345fcc60a536802d29f36db073a77193fcd2f8fe3d067f604fc60a77352
+        image: docker.io/linuxserver/jackett:0.25.48@sha256:cad378d39bb2e06f043678e888999ebf77f6128f3863ee7adc3394f959616752
         hostname: athorrent-jackett
         environment:
             - PUID=1000

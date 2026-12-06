@@ -9,19 +9,21 @@ use Athorrent\Database\Entity\User;
 use Athorrent\Database\Repository\SharingRepository;
 use Athorrent\Filesystem\Requirements;
 use Athorrent\Filesystem\UserFilesystemEntry;
+use Athorrent\Security\Sharing\SharingVoter;
 use Athorrent\View\PaginatedView;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 use RuntimeException;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 #[Route(path: '/user/sharings', name: 'sharings_')]
 class SharingController extends AbstractController
@@ -33,22 +35,15 @@ class SharingController extends AbstractController
     #[Route(path: '/', methods: 'GET')]
     public function listSharings(Request $request): PaginatedView
     {
-        $view = new PaginatedView($request, $this->sharingRepository, 10, ['user', $this->getUser()], ['path' => 'ASC']);
-
-        $view->addStrings([
-            'sharings.removalConfirmation',
-            'common.cancel',
-            'common.confirm',
-        ]);
+        $view = new PaginatedView($request, $this->sharingRepository, 10, ['user', $this->getUser()], ['path' => SortDirection::Ascending]);
 
         return $view;
     }
 
     /** @return array{url: string} */
     #[Route(path: '/', methods: 'POST', options: ['expose' => true])]
-    public function addSharing(#[Requirements(path: true)] UserFilesystemEntry $entry): array
+    public function addSharing(#[Requirements(path: true)] UserFilesystemEntry $entry, #[CurrentUser] User $user): array
     {
-        $user = User::as($this->getUser());
         $path = $entry->getPath();
 
         if ($path === '') {
@@ -97,9 +92,7 @@ class SharingController extends AbstractController
     )]
     public function removeSharing(#[MapEntity] Sharing $sharing): array
     {
-        if (!$sharing->getUser()->is(User::as($this->getUser()))) {
-            throw new AccessDeniedHttpException();
-        }
+        $this->denyAccessUnlessGranted(SharingVoter::REMOVE, $sharing);
 
         $this->entityManager->remove($sharing);
         $this->entityManager->flush();

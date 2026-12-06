@@ -74,10 +74,12 @@ home:
 
 login:
     title: Connexion
+    reauthenticationTitle: Confirmez votre identité
     username: Nom d'utilisateur
     password: Mot de passe
     remember_me: Se souvenir de moi
     submit: Connexion
+    reauthenticate: Confirmer
 
 files:
     title: Fichiers

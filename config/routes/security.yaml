@@ -1,6 +1,15 @@
-_security_logout:
-    resource: security.route_loader.logout
+# yaml-language-server: $schema=../../vendor/symfony/routing/Loader/schema/routing.schema.json
+_security:
+    resource: security.route_loader
     type: service
 
 login_check:
     path: /login_check
+
+logout:
+    path: /logout
+    methods: [POST]
+
+switch_user:
+    path: /switch-user
+    methods: [POST]

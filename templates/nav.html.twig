@@ -49,13 +49,9 @@
             </a>
 
             {% if is_granted('IS_IMPERSONATOR') %}
-                <a href="{{ impersonation_exit_path() }}" class="button icon-only exit-impersonation-button" aria-label="{{ 'nav.exit'|trans }}">
-                    {{ icon('sign-out') }}
-                </a>
+                {{ impersonation_exit_button(icon('sign-out'), attr: { class: 'button icon-only exit-impersonation-button', 'aria-label': 'nav.exit'|trans }) }}
             {% else %}
-                <a href="{{ path('_logout_main', { _locale: app.locale }) }}" class="button icon-only logout-button" aria-label="{{ 'nav.logout'|trans }}">
-                    {{ icon('sign-out') }}
-                </a>
+                {{ logout_button(icon('sign-out'), attr: { class: 'button icon-only logout-button', 'aria-label': 'nav.logout'|trans }) }}
             {% endif %}
         </footer>
     </nav>

@@ -9,5 +9,4 @@ interface AppConfig {
     routes: Routes;
     routeParameters: Params;
     action: string;
-    strings: Translations;
 }

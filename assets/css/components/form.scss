@@ -1,14 +1,14 @@
-@use "../vars" as *;
-@use "input" as *;
+@use '../vars' as *;
+@use 'input' as *;
 
-input[type="text"],
-input[type="password"],
+input[type='text'],
+input[type='password'],
 select,
 textarea {
     @extend %input;
 }
 
-input[type="checkbox"] {
+input[type='checkbox'] {
     @extend %focusable;
 }
 
@@ -25,16 +25,16 @@ input[type="checkbox"] {
         display: block;
     }
 
-    input[type="text"],
-    input[type="password"],
+    input[type='text'],
+    input[type='password'],
     select {
         display: block;
         width: 100%;
     }
 
     &.has-error {
-        input[type="text"],
-        input[type="password"],
+        input[type='text'],
+        input[type='password'],
         select,
         textarea {
             border-color: $color-alert-danger-border;

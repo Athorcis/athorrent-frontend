@@ -22,8 +22,10 @@ use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route(path: '/administration/users', name: 'users_')]
+#[IsGranted('IS_AUTHENTICATED_VERY_RECENTLY')]
 class UserController extends AbstractController
 {
     public function __construct(protected UserManager $userManager, protected UserRepository $userRepository)
@@ -34,15 +36,6 @@ class UserController extends AbstractController
     public function listUsers(Request $request): PaginatedView
     {
         $view = new PaginatedView($request, $this->userRepository, 10);
-
-        $view->addStrings([
-            'users.passwordResetConfirmation',
-            'users.newPasswordModalTitle',
-            'users.deletionConfirmation',
-            'common.cancel',
-            'common.confirm',
-            'common.copy',
-        ]);
 
         return $view;
     }

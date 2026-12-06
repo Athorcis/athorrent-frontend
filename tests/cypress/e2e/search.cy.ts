@@ -1,4 +1,4 @@
-import {resetTestData, pathWithLocale} from "../support/utils";
+import { resetTestData, pathWithLocale } from '../support/utils';
 
 function searchTorrents(query: string, source?: string) {
     cy.visit(pathWithLocale('/search/'));

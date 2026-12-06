@@ -34,6 +34,7 @@ class LoginType extends AbstractType
             'action' => $this->urlGenerator->generate('login_check'),
             'csrf_field_name' => '_csrf_token',
             'csrf_token_id' => 'authenticate',
+            'reauthentication' => false,
         ]);
     }
 
@@ -55,17 +56,21 @@ class LoginType extends AbstractType
                     'label' => 'login.password',
                     'attr' => ['autocomplete' => 'current-password'],
                 ],
-            )
-            ->add('_remember_me', CheckboxType::class, [
+            );
+
+        if (!$options['reauthentication']) {
+            $builder->add('_remember_me', CheckboxType::class, [
                 'label' => 'login.remember_me',
                 'required' => false,
                 'data' => true,
-            ])
-            ->add(
-                'login',
-                SubmitType::class,
-                ['label' => 'login.submit'],
-            );
+            ]);
+        }
+
+        $builder->add(
+            'login',
+            SubmitType::class,
+            ['label' => $options['reauthentication'] ? 'login.reauthenticate' : 'login.submit'],
+        );
 
         // Preserve locale: login_check is not localized, so default redirect would use "fr".
         if (!$this->hasStoredTargetPath()) {

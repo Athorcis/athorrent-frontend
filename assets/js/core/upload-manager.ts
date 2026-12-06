@@ -1,10 +1,10 @@
-import Dropzone, {DropzoneFile, DropzoneOptions} from 'dropzone';
-import type {Router} from "./router";
-import type {SecurityManager} from "./security-manager";
-import type {UiManager} from "./ui-manager";
-import type {Translator} from "./translator";
+import Dropzone, { DropzoneFile, DropzoneOptions } from 'dropzone';
+import type { Router } from './router';
+import type { SecurityManager } from './security-manager';
+import type { UiManager } from './ui-manager';
+import { t } from './translator';
 
-export type DropzoneType = 'file'|'directory';
+export type DropzoneType = 'file' | 'directory';
 
 const PROGRESS_COMPLETED = 100;
 
@@ -14,7 +14,7 @@ export interface UploadOptions {
     title: string;
     route: string;
     init?: (dropzone: Dropzone, modal: HTMLDialogElement) => void;
-    complete?: (filesUploaded: number, filesErrored: number) => void|PromiseLike<void>;
+    complete?: (filesUploaded: number, filesErrored: number) => void | PromiseLike<void>;
     type?: DropzoneType;
     dropzone?: DropzoneOptions;
 }
@@ -23,20 +23,18 @@ export interface UploadManagerInterface {
     trigger(options: UploadOptions): void;
 }
 
-export class UploadManager implements UploadManagerInterface{
-
+export class UploadManager implements UploadManagerInterface {
     constructor(
         private router: Router,
         private securityManager: SecurityManager,
         private ui: UiManager,
-        private translator: Translator,
     ) {}
 
     protected initialize(options: UploadOptions): [Dropzone, HTMLDialogElement] {
         const {
             title,
             route,
-            type = 'file'
+            type = 'file',
         } = options;
 
         const uploadListEl = document.createElement('div');
@@ -49,8 +47,8 @@ export class UploadManager implements UploadManagerInterface{
             ...options.dropzone,
             url: this.router.generateUrl(route),
             paramName: 'file',
-            dictFileTooBig: this.translator.translate('error.fileTooBig'),
-            dictResponseError: this.translator.translate('error.serverError'),
+            dictFileTooBig: t('error.fileTooBig'),
+            dictResponseError: t('error.serverError'),
             previewTemplate: document.querySelector('#template-dropzone-preview')!.innerHTML,
             createImageThumbnails: false,
             parallelUploads: 1,
@@ -59,13 +57,13 @@ export class UploadManager implements UploadManagerInterface{
             parallelChunkUploads: false,
             retryChunks: true,
             retryChunksLimit: 2,
-            init: function(this: Dropzone) {
+            init: function (this: Dropzone) {
                 if (type === 'directory') {
                     // This allows the file picker to select folders instead of files
-                    this.hiddenFileInput!.setAttribute("webkitdirectory", 'true');
+                    this.hiddenFileInput!.setAttribute('webkitdirectory', 'true');
                 }
 
-                this.hiddenFileInput!.addEventListener("cancel", () => {
+                this.hiddenFileInput!.addEventListener('cancel', () => {
                     this.destroy();
                     modal.remove();
                 });
@@ -92,11 +90,10 @@ export class UploadManager implements UploadManagerInterface{
 
         const percentFormat = new Intl.NumberFormat(undefined, {
             style: 'percent',
-            maximumFractionDigits: 0
+            maximumFractionDigits: 0,
         });
 
         dropzone.on('uploadprogress', (file: DropzoneFile, progress: number) => {
-
             if (file.status === 'uploading') {
                 file.previewElement!.querySelector('.file-upload__status__progress')!.textContent = percentFormat.format(progress / PROGRESS_COMPLETED);
 
@@ -120,7 +117,6 @@ export class UploadManager implements UploadManagerInterface{
         });
 
         dropzone.on('queuecomplete', async () => {
-
             if (options.complete) {
                 await options.complete(filesUploaded, filesErrored);
             }

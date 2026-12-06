@@ -1,5 +1,5 @@
-import {ALT_PASSWORD, ALT_USERNAME, DEFAULT_PASSWORD, DEFAULT_USERNAME} from "../support/commands";
-import {checkIfFieldHasError, createUser, pathWithLocale, resetTestData} from "../support/utils";
+import { ALT_PASSWORD, ALT_USERNAME, DEFAULT_PASSWORD, DEFAULT_USERNAME } from '../support/commands';
+import { checkIfFieldHasError, createUser, pathWithLocale, resetTestData } from '../support/utils';
 
 describe('account-management', () => {
     beforeEach(() => {

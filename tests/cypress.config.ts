@@ -1,4 +1,4 @@
-import {defineConfig} from 'cypress';
+import { defineConfig } from 'cypress';
 import AdmZip from 'adm-zip';
 
 export default defineConfig({
@@ -21,8 +21,8 @@ export default defineConfig({
                     const zip = new AdmZip(filePath);
 
                     return zip.getEntries()
-                        .filter((entry) => !entry.isDirectory)
-                        .map((entry) => entry.entryName)
+                        .filter(entry => !entry.isDirectory)
+                        .map(entry => entry.entryName)
                         .sort();
                 },
             });
@@ -31,5 +31,5 @@ export default defineConfig({
 
     hosts: {
         'athorrent.local': '127.0.0.1',
-    }
+    },
 });

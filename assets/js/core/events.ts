@@ -1,23 +1,23 @@
 
-type ValueOrArray<T> = T|T[];
-type Listener<E> = (event: E) => void|PromiseLike<void>;
+type ValueOrArray<T> = T | T[];
+type Listener<E> = (event: E) => void | PromiseLike<void>;
 
 export function on<E extends Event>(
     target: EventTarget,
     type: string,
     selector: string,
-    listeners: ValueOrArray<Listener<E>>
+    listeners: ValueOrArray<Listener<E>>,
 ): void;
 export function on<E extends Event>(
     target: EventTarget,
     type: string,
-    listenersPerSelector: Map<string, ValueOrArray<Listener<E>>>
+    listenersPerSelector: Map<string, ValueOrArray<Listener<E>>>,
 ): void;
 export function on<E extends Event>(
     target: EventTarget,
     type: string,
-    selector: string|Map<string, ValueOrArray<Listener<E>>>,
-    listeners?: ValueOrArray<Listener<E>>
+    selector: string | Map<string, ValueOrArray<Listener<E>>>,
+    listeners?: ValueOrArray<Listener<E>>,
 ): void {
     const listenersPerSelector = typeof selector === 'string' ? new Map([[selector, listeners]]) : selector;
 

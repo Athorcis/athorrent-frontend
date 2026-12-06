@@ -19,7 +19,7 @@ readonly class LogoutListener implements EventSubscriberInterface
      */
     public function __construct(
         private UrlGeneratorInterface $urlGenerator,
-        #[Autowire('%app.locales%')]
+        #[Autowire('%kernel.enabled_locales%')]
         private array $locales,
         #[Autowire('%kernel.default_locale%')]
         private string $defaultLocale,

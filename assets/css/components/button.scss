@@ -1,5 +1,5 @@
-@use "../vars" as *;
-@use "input" as *;
+@use '../vars' as *;
+@use 'input' as *;
 
 button,
 .button {
@@ -14,7 +14,7 @@ button,
     font-family: $font-family-base;
     font-weight: 500;
     text-decoration: none;
-    transition: background,color  0.15s ease;
+    transition: background, color 0.15s ease;
 
     --bg-color: transparent;
     --color: #{$color-text-muted};

@@ -1,14 +1,14 @@
 import '../css/files.scss';
-import {AbstractPage} from './core/abstract-page';
-import {Application} from './core/application';
-import {on} from './core/events';
-import {decodeBase64, getQueryParam, noParallelRun, withButtonLoading} from "./core/utils";
-import type {DropzoneFile} from 'dropzone';
-import type {DropzoneType, UploadManagerInterface} from './core/upload-manager';
+import { AbstractPage } from './core/abstract-page';
+import { Application } from './core/application';
+import { on } from './core/events';
+import { decodeBase64, getQueryParam, noParallelRun, withButtonLoading } from './core/utils';
+import { t } from './core/translator';
+import type { DropzoneFile } from 'dropzone';
+import type { DropzoneType, UploadManagerInterface } from './core/upload-manager';
 
 class FilesPage extends AbstractPage {
-
-    private uploadManager: UploadManagerInterface|null = null;
+    private uploadManager: UploadManagerInterface | null = null;
 
     init() {
         on(document, 'click', new Map([
@@ -60,7 +60,7 @@ class FilesPage extends AbstractPage {
         const mimeType = this.getFileMimeType(element);
 
         if (!mimeType) {
-            return "";
+            return '';
         }
 
         return this.detectMediaTypeSupport(mimeType);
@@ -72,7 +72,7 @@ class FilesPage extends AbstractPage {
         anchorEl.textContent = link;
 
         this.ui.showCopyableModal({
-            title: 'files.sharingLink',
+            title: t('files.sharingLink'),
             value: link,
             content: anchorEl,
             id: 'dialog-sharing-link',
@@ -96,7 +96,7 @@ class FilesPage extends AbstractPage {
 
         await withButtonLoading(this.getFileMenuTrigger(target), async () => {
             ({ url: link } = await this.sendRequest<{ url: string }>('addSharing', {
-                path: this.getFilePath(target)
+                path: this.getFilePath(target),
             }));
 
             await this.updateFileList();
@@ -105,39 +105,37 @@ class FilesPage extends AbstractPage {
         if (link) {
             this.modalSharingLink(link);
         }
-    })
+    });
 
     onSharingRemove = noParallelRun(async (event: MouseEvent) => {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'sharings.removalConfirmation',
-            { path: this.getFileName(target) },
+            t('sharings.removalConfirmation', { path: this.getFileName(target) }),
             async () => {
                 await this.sendRequest('removeSharing', {
-                    id: this.getSharingId(target, '.sharing-remove')
+                    id: this.getSharingId(target, '.sharing-remove'),
                 });
 
                 await this.updateFileList();
             },
         );
-    })
+    });
 
     onSharingLink = (event: MouseEvent) => {
         const target = (event.target as HTMLElement).closest<HTMLAnchorElement>('.sharing-link')!;
         this.modalSharingLink(target.getAttribute('href')!);
         event.preventDefault();
-    }
+    };
 
     onFileRemove = noParallelRun(async (event: MouseEvent) => {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'files.removalConfirmation',
-            { entry: this.getFileName(target) },
+            t('files.removalConfirmation', { entry: this.getFileName(target) }),
             async () => {
                 await this.sendRequest('removeFile', {
-                    path: this.getFilePath(target)
+                    path: this.getFilePath(target),
                 });
 
                 if (document.querySelectorAll('.file').length > 1) {
@@ -148,24 +146,23 @@ class FilesPage extends AbstractPage {
                 }
             },
         );
-    })
+    });
 
     onBeforeFileDropdownToggle = (event: ToggleEvent) => {
-
         if (event.newState === 'open') {
             const dropdownMenu = event.target as HTMLUListElement;
 
             const playable = this.isFilePlayable(dropdownMenu);
 
-            if (playable === "") {
-                const playItem = dropdownMenu.querySelector('.play-item') as HTMLElement|undefined;
+            if (playable === '') {
+                const playItem = dropdownMenu.querySelector('.play-item') as HTMLElement | undefined;
 
                 if (playItem) {
                     playItem.setAttribute('hidden', '');
                 }
             }
         }
-    }
+    };
 
     detectMediaTypeSupport(mimeType: string): CanPlayTypeResult {
         const match = mimeType.match(/^(audio|video)\//);
@@ -177,19 +174,19 @@ class FilesPage extends AbstractPage {
             return mediaEl.canPlayType(mimeType);
         }
 
-        return "";
+        return '';
     }
 
     protected async triggerFileUpload(type: DropzoneType) {
         const path = getQueryParam('path') as string | undefined ?? '';
 
         if (this.uploadManager === null) {
-            const {UploadManager} = await import("./core/upload-manager");
-            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui, this.translator);
+            const { UploadManager } = await import('./core/upload-manager');
+            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui);
         }
 
         this.uploadManager.trigger({
-            title: 'files.upload',
+            title: t('files.upload'),
             route: 'addFile',
             type,
 
@@ -198,10 +195,8 @@ class FilesPage extends AbstractPage {
                 autoQueue: false,
             },
 
-            init: (dropzone, modal)=> {
-
+            init: (dropzone, modal) => {
                 dropzone.on('addedfiles', async (files: DropzoneFile[]) => {
-
                     // files is typed as an array in dropzone despite being a FileFile at runtime
                     const filenames = Array.from(files).map(file => file.webkitRelativePath || file.name);
 
@@ -210,7 +205,7 @@ class FilesPage extends AbstractPage {
                         filenames,
                     });
 
-                    if (result.exists.length > 0 && !(await this.confirm('files.overwriteConfirm'))) {
+                    if (result.exists.length > 0 && !(await this.confirm(t('files.overwriteConfirm')))) {
                         modal.close();
                         return;
                     }
@@ -224,21 +219,21 @@ class FilesPage extends AbstractPage {
                 });
             },
 
-            complete: async (filesUploaded) => {
+            complete: async filesUploaded => {
                 if (filesUploaded > 0) {
                     await this.updateFileList();
                 }
-            }
+            },
         });
     }
 
     onAddFile = () => {
         this.triggerFileUpload('file');
-    }
+    };
 
     onAddDirectory = () => {
         this.triggerFileUpload('directory');
-    }
+    };
 }
 
 Application.create().run(FilesPage);

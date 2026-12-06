@@ -1,18 +1,18 @@
 import '../css/torrents.scss';
-import {AbstractPage} from './core/abstract-page';
-import {Application} from './core/application';
-import {on} from './core/events';
-import type {UploadManagerInterface} from "./core/upload-manager";
-import type {Router} from './core/router';
-import {getQueryParam, noParallelRun, setAsyncInterval} from "./core/utils";
+import { AbstractPage } from './core/abstract-page';
+import { Application } from './core/application';
+import { on } from './core/events';
+import type { UploadManagerInterface } from './core/upload-manager';
+import type { Router } from './core/router';
+import { getQueryParam, noParallelRun, setAsyncInterval } from './core/utils';
+import { t } from './core/translator';
 
 const torrentListTimeout = 2000;
 
 class Updater {
+    private data$: AbortablePromise<string> | null = null;
 
-    private data$: AbortablePromise<string>|null = null;
-
-    private intervalStop: (() => void)|null = null;
+    private intervalStop: (() => void) | null = null;
 
     /** Bumped on each new fetch / invalidate so stale responses are ignored. */
     private requestId = 0;
@@ -24,7 +24,8 @@ class Updater {
         private action: string,
         private parameters: Params,
         private success: (data: string) => void,
-        private interval: number) {
+        private interval: number,
+    ) {
 
     }
 
@@ -57,10 +58,10 @@ class Updater {
 
     private onVisibilityChange = () => {
         if (!document.hidden) {
-            const delayMs = Math.max(0, this.interval - (Date.now() - this.lastRequestedAt))
+            const delayMs = Math.max(0, this.interval - (Date.now() - this.lastRequestedAt));
             this.update(delayMs);
         }
-    }
+    };
 
     private abortRequest() {
         this.requestId++;
@@ -106,17 +107,16 @@ class Updater {
 }
 
 class TorrentsPage extends AbstractPage {
-
     private torrentsUpdater!: Updater;
 
-    private uploadManager: UploadManagerInterface|null = null;
+    private uploadManager: UploadManagerInterface | null = null;
 
     /** hash → control class currently showing a loading state */
     private busyTorrents = new Map<string, string>();
 
     init() {
         if (navigator.registerProtocolHandler) {
-            navigator.registerProtocolHandler('magnet', `${ location.origin }/user/torrents/magnet?magnet=%s`, 'Athorrent');
+            navigator.registerProtocolHandler('magnet', `${location.origin}/user/torrents/magnet?magnet=%s`, 'Athorrent');
         }
 
         this.handleMagnetParam();
@@ -154,7 +154,7 @@ class TorrentsPage extends AbstractPage {
         else {
             document.querySelector('.add-button')!.removeAttribute('disabled');
         }
-    }
+    };
 
     private applyTorrentBusyStates() {
         for (const [hash, loadingClass] of [...this.busyTorrents]) {
@@ -216,26 +216,25 @@ class TorrentsPage extends AbstractPage {
 
     onTorrentPause = noParallelRun(async (event: MouseEvent) => {
         return this.applyActionToTorrent('pauseTorrent', event.target as HTMLElement);
-    })
+    });
 
-    onTorrentResume = noParallelRun(async (event: MouseEvent) =>  {
+    onTorrentResume = noParallelRun(async (event: MouseEvent) => {
         return this.applyActionToTorrent('resumeTorrent', event.target as HTMLElement);
-    })
+    });
 
     onTorrentRemove = noParallelRun(async (event: MouseEvent) => {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'torrents.removalConfirmation',
-            { torrent: this.getTorrentName(target) },
+            t('torrents.removalConfirmation', { torrent: this.getTorrentName(target) }),
             async () => {
                 await this.applyActionToTorrent('removeTorrent', target);
             },
         );
-    })
+    });
 
     async initializeTorrentsList() {
-        this.torrentsUpdater = new Updater(await this.getRouter(),'listTorrents', {}, this.onUpdateTorrents, torrentListTimeout);
+        this.torrentsUpdater = new Updater(await this.getRouter(), 'listTorrents', {}, this.onUpdateTorrents, torrentListTimeout);
         this.torrentsUpdater.start();
 
         on(document, 'click', new Map([
@@ -248,14 +247,13 @@ class TorrentsPage extends AbstractPage {
     }
 
     protected onTorrentAdd = async (_: MouseEvent) => {
-
         if (this.uploadManager === null) {
-            const {UploadManager} = await import("./core/upload-manager");
-            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui, this.translator);
+            const { UploadManager } = await import('./core/upload-manager');
+            this.uploadManager = new UploadManager(await this.getRouter(), this.securityManager, this.ui);
         }
 
         this.uploadManager.trigger({
-            title: 'torrents.addTorrent',
+            title: t('torrents.addTorrent'),
             route: 'uploadTorrent',
 
             dropzone: {
@@ -263,10 +261,10 @@ class TorrentsPage extends AbstractPage {
                 acceptedFiles: '.torrent',
                 maxFilesize: 1,
 
-                dictInvalidFileType: this.translator.translate('error.notATorrent'),
-            }
+                dictInvalidFileType: t('error.notATorrent'),
+            },
         });
-    }
+    };
 
     protected showMagnetModal(prefill = '') {
         const textareaEl = document.createElement('textarea');
@@ -274,14 +272,14 @@ class TorrentsPage extends AbstractPage {
         textareaEl.setAttribute('placeholder', 'magnet:?xt=urn:btih:...\nmagnet:?xt=urn:btih:...');
 
         this.ui.showModal({
-            title: 'torrents.magnetModal.title',
-            subtitle: 'torrents.magnetModal.subtitle',
+            title: t('torrents.magnetModal.title'),
+            subtitle: t('torrents.magnetModal.subtitle'),
             content: textareaEl,
             controls: [{
-                label: 'common.cancel',
+                label: t('common.cancel'),
                 autofocus: true,
             }, {
-                label: 'torrents.add',
+                label: t('torrents.add'),
                 primary: true,
                 callback: noParallelRun(async () => {
                     const magnets = textareaEl.value.split('\n').map(line => line.trim()).filter(line => line.length > 0);
@@ -291,14 +289,14 @@ class TorrentsPage extends AbstractPage {
                     }
                     catch (error) {
                         this.ui.showModal({
-                            title: 'torrents.magnetModal.title',
-                            content: (error as Error).message || this.translate('error.unknownError'),
+                            title: t('torrents.magnetModal.title'),
+                            content: (error as Error).message || t('error.unknownError'),
                             id: 'dialog-error',
                         });
                         throw error;
                     }
-                })
-            }]
+                }),
+            }],
         });
 
         if (prefill) {
@@ -308,7 +306,7 @@ class TorrentsPage extends AbstractPage {
 
     protected onMagnetAdd = (_: MouseEvent) => {
         this.showMagnetModal();
-    }
+    };
 }
 
 Application.create().run(TorrentsPage);

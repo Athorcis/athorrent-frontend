@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schema.json
+rate_limiter:
+    backend_restart:
+        policy: 'sliding_window'
+        limit: 5
+        interval: '10 minutes'
+    sharing_not_found:
+        policy: 'sliding_window'
+        limit: 5
+        interval: '5 minutes'

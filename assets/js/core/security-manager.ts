@@ -1,5 +1,5 @@
-import type {Request, Response, FilterChain} from "typescript-http-client";
-import type {Router} from "./router";
+import type { Request, Response, FilterChain } from 'typescript-http-client';
+import type { Router } from './router';
 
 const CSRF_TOKEN_LENGTH = 18;
 const CSRF_COOKIE_NAME = 'csrf-token';
@@ -10,7 +10,6 @@ export interface CsrfProtection {
 }
 
 export class SecurityManager {
-
     init() {
         document.addEventListener('submit', event => {
             const form = event.target as HTMLFormElement;
@@ -32,12 +31,12 @@ export class SecurityManager {
                     .finally(cleanup);
 
                 return response$;
-            }
+            },
 
-        }, "addCsrfToken", {
+        }, 'addCsrfToken', {
             enabled(request: Request) {
                 return !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(request.method);
-            }
+            },
         });
     }
 
@@ -59,7 +58,7 @@ export class SecurityManager {
         };
     }
 
-    initializeCsrfToken(form: HTMLFormElement): string|null {
+    initializeCsrfToken(form: HTMLFormElement): string | null {
         const csrfField = this.getCsrfField(form);
 
         if (!csrfField) {
@@ -81,12 +80,11 @@ export class SecurityManager {
         return csrfToken;
     }
 
-    protected getCsrfField(form: HTMLFormElement): HTMLInputElement|null {
+    protected getCsrfField(form: HTMLFormElement): HTMLInputElement | null {
         return form.querySelector('input[data-controller="csrf-protection"], input[name="_csrf_token"]');
     }
 
     addCsrfTokenToForm(form: HTMLFormElement) {
-
         if (form.method === 'get') {
             return;
         }

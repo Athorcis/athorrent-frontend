@@ -1,4 +1,4 @@
-@use "../vars" as *;
+@use '../vars' as *;
 
 progress {
     appearance: none;
@@ -28,7 +28,7 @@ progress:indeterminate::-moz-progress-bar {
 }
 
 progress:indeterminate::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     bottom: 0;

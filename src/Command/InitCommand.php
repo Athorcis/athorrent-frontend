@@ -85,7 +85,7 @@ readonly class InitCommand
 
     private function reset(ResetMode $reset): ?User
     {
-        if ($_ENV['APP_ENV'] !== 'test') {
+        if ($this->kernel->getEnvironment() !== 'test') {
             throw new RuntimeException('Reset can only be run in test environment');
         }
 

@@ -1,17 +1,17 @@
 import '../css/users.scss';
-import {AbstractPage} from './core/abstract-page';
-import {Application} from './core/application';
-import {on} from './core/events';
-import {noParallelRun} from './core/utils';
+import { AbstractPage } from './core/abstract-page';
+import { Application } from './core/application';
+import { on } from './core/events';
+import { noParallelRun } from './core/utils';
+import { t } from './core/translator';
 
 class UsersPage extends AbstractPage {
-
     init() {
         on(document, 'click', new Map([
             ['.user-reset-password', this.onResetUserPassword],
             ['.user-remove', this.onRemoveUser],
             ['.user-update-size', this.onUpdateUserSize],
-        ]))
+        ]));
     }
 
     getUserId(element: HTMLElement) {
@@ -22,32 +22,30 @@ class UsersPage extends AbstractPage {
         return this.getItemAttr('user', element, 'name');
     }
 
-    onRemoveUser = noParallelRun(async (event: MouseEvent) =>  {
+    onRemoveUser = noParallelRun(async (event: MouseEvent) => {
         const target = event.target as HTMLElement;
 
         await this.confirm(
-            'users.deletionConfirmation',
-            { user: this.getUserName(target) },
+            t('users.deletionConfirmation', { user: this.getUserName(target) }),
             async () => {
                 await this.sendRequest('removeUser', {
-                    userId: this.getUserId(target)
+                    userId: this.getUserId(target),
                 });
 
                 this.getItem('user', target).remove();
             },
         );
-    })
+    });
 
     onResetUserPassword = noParallelRun(async (event: MouseEvent) => {
         const target = event.target as HTMLElement;
         let password: string | undefined;
 
         const confirmed = await this.confirm(
-            'users.passwordResetConfirmation',
-            { user: this.getUserName(target) },
+            t('users.passwordResetConfirmation', { user: this.getUserName(target) }),
             async () => {
-                const data = await this.sendRequest<{password: string}>('resetUserPassword', {
-                    userId: this.getUserId(target)
+                const data = await this.sendRequest<{ password: string }>('resetUserPassword', {
+                    userId: this.getUserId(target),
                 });
 
                 password = data.password;
@@ -56,12 +54,12 @@ class UsersPage extends AbstractPage {
 
         if (confirmed && password) {
             this.ui.showCopyableModal({
-                title: 'users.newPasswordModalTitle',
+                title: t('users.newPasswordModalTitle'),
                 value: password,
                 id: 'dialog-new-password',
             });
         }
-    })
+    });
 
     onUpdateUserSize = noParallelRun(async (event: MouseEvent) => {
         const target = event.target as HTMLElement;
@@ -72,7 +70,7 @@ class UsersPage extends AbstractPage {
         }
 
         try {
-            const data = await this.sendRequest<{size: number, sizeFormatted: string}>('updateUserSize', {
+            const data = await this.sendRequest<{ size: number; sizeFormatted: string }>('updateUserSize', {
                 userId: this.getUserId(target),
             });
 
@@ -81,12 +79,13 @@ class UsersPage extends AbstractPage {
             if (value) {
                 value.textContent = data.sizeFormatted;
             }
-        } finally {
+        }
+        finally {
             if (button) {
                 button.disabled = false;
             }
         }
-    })
+    });
 }
 
 Application.create().run(UsersPage);

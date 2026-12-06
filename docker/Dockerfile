@@ -97,24 +97,6 @@ COPY --parents src $BUILD_DIR/
 
 RUN composer dump-autoload --classmap-authoritative
 
-FROM builder AS yarn-build
-
-ARG RUN_USER
-ARG BUILD_DIR
-COPY --chown=$RUN_USER --parents .yarn .yarnrc.yml package.json yarn.lock $BUILD_DIR/
-
-ARG UID
-ARG GID
-RUN --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.cache \
-    --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.yarn \
-    yarn install --immutable
-
-COPY --chown=$RUN_USER --parents assets .browserlistrc .postcssrc.json .stylelintrc.json eslint.config.ts tsconfig.json webpack.config.mjs $BUILD_DIR/
-
-RUN --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.cache \
-    --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.yarn \
-    yarn build
-
 FROM builder AS lint
 
 ARG RUN_USER
@@ -133,7 +115,7 @@ RUN set -xeuo pipefail ;\
     APP_ENV=dev composer lint ;\
     touch $BUILD_DIR/.lint-ok
 
-FROM builder AS full-build
+FROM builder AS php-build
 
 ARG RUN_USER
 USER $RUN_USER
@@ -145,16 +127,49 @@ COPY --chown=$RUN_USER --parents assets/icons bin config public src templates tr
 
 ARG BUILD_DIR
 COPY --chown=$RUN_USER --from=composer-build $BUILD_DIR/vendor $RUN_DIR/vendor
-COPY --chown=$RUN_USER --from=yarn-build $BUILD_DIR/public/build $RUN_DIR/public/build
-COPY --from=lint $BUILD_DIR/.lint-ok $RUN_DIR/.lint-ok
 
 ARG SYMFONY_APP_ENV
 RUN set -xeuo pipefail ;\
-    rm -f .lint-ok ;\
     # If we don't create the database first warmup doesn't create all metadata cache \
     APP_SECRET=dummy php bin/console doctrine:schema:create --env=$SYMFONY_APP_ENV -v ;\
     php bin/console cache:warmup --env=$SYMFONY_APP_ENV -v;\
     rm -rf "var/lib/"* "var/log/"*
+
+FROM builder AS yarn-build
+
+ARG RUN_USER
+ARG BUILD_DIR
+ARG RUN_DIR
+COPY --chown=$RUN_USER --parents .yarn .yarnrc.yml package.json yarn.lock $BUILD_DIR/
+COPY --from=composer-build $BUILD_DIR/vendor/symfony/ux-translator/assets $BUILD_DIR/vendor/symfony/ux-translator/assets
+
+ARG UID
+ARG GID
+RUN --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.cache \
+    --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.yarn \
+    yarn install --immutable
+
+COPY --chown=$RUN_USER --parents assets .browserlistrc .postcssrc.json .stylelintrc.json eslint.config.ts tsconfig.json webpack.config.mjs $BUILD_DIR/
+COPY --from=php-build $RUN_DIR/var/translations $BUILD_DIR/var/translations
+
+RUN --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.cache \
+    --mount=type=cache,uid=$UID,gid=$GID,target=/var/www/.yarn \
+    yarn build
+
+FROM builder AS full-build
+
+ARG RUN_USER
+USER $RUN_USER
+
+ARG RUN_DIR
+WORKDIR $RUN_DIR
+
+ARG BUILD_DIR
+COPY --chown=$RUN_USER --from=php-build $RUN_DIR $RUN_DIR
+COPY --chown=$RUN_USER --from=yarn-build $BUILD_DIR/public/build $RUN_DIR/public/build
+
+RUN --mount=type=bind,from=lint,source=$BUILD_DIR/.lint-ok,target=/tmp/.lint-ok \
+    test -f /tmp/.lint-ok
 
 FROM builder AS dev
 
