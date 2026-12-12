@@ -106,7 +106,7 @@ abstract class AbstractFileController extends AbstractController
     {
         $name = $entry->getName();
 
-        if ($entry->isRoot() && $name === '') {
+        if ($name === '' && $entry->isRoot()) {
             $name = 'athorrent-export';
         }
 

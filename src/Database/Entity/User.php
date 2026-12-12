@@ -273,16 +273,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
         return $this->getBackendPath('qbittorrent');
     }
 
-    public function is(?User $user): bool
+    public function is(?self $user): bool
     {
         return $this->id === $user?->id;
     }
 
-    public static function as(mixed $user): static
+    public static function as(mixed $user): self
     {
         assert(
-            $user instanceof static,
-            sprintf('$user should be an instance of %s found %s instead', static::class, is_object($user) ? get_class($user) : gettype($user)),
+            $user instanceof self,
+            sprintf('$user should be an instance of %s found %s instead', self::class, get_debug_type($user)),
         );
 
         return $user;

@@ -76,7 +76,7 @@ class TorrentFilesystem extends UserFilesystem
             if ($mode & self::MATCH_TORRENT_IS && str_starts_with($path, $torrentPath)) {
                 return true;
             }
-            elseif ($mode & self::MATCH_TORRENT_CONTAINS && str_starts_with($torrentPath, $path) && $path !== $torrentPath) {
+            elseif ($path !== $torrentPath && $mode & self::MATCH_TORRENT_CONTAINS && str_starts_with($torrentPath, $path)) {
                 return true;
             }
         }
@@ -89,10 +89,12 @@ class TorrentFilesystem extends UserFilesystem
      */
     public function matchTorrent(string $path, int $mode): bool
     {
-        if (!isset($this->torrentsMap[$path . $mode])) {
-            $this->torrentsMap[$path . $mode] = $this->matchTorrentImplementation($path, $mode);
+        $key = $path . $mode;
+
+        if (!isset($this->torrentsMap[$key])) {
+            $this->torrentsMap[$key] = $this->matchTorrentImplementation($path, $mode);
         }
 
-        return $this->torrentsMap[$path . $mode];
+        return $this->torrentsMap[$key];
     }
 }

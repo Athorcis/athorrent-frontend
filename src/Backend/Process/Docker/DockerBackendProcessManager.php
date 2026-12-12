@@ -151,7 +151,7 @@ class DockerBackendProcessManager implements BackendProcessManagerInterface
         $this->pullImageIfNotExists($config['Image']);
 
         $userId = $user->getId();
-        $config['Labels']['com.athorrent.user'] = "$userId";
+        $config['Labels']['com.athorrent.user'] = (string) $userId;
 
         $container = await($this->docker->containerCreate($config, 'athorrentd_' . $userId));
 
@@ -205,10 +205,10 @@ class DockerBackendProcessManager implements BackendProcessManagerInterface
                 'NetworkMode' => $this->network,
                 'PortBindings' => [
                     "$port/tcp" => [[
-                        'HostPort' => "$port",
+                        'HostPort' => (string) $port,
                     ]],
                     "$port/udp" => [[
-                        'HostPort' => "$port",
+                        'HostPort' => (string) $port,
                     ]],
                 ],
                 'Mounts' => [

@@ -47,7 +47,7 @@ class TorrentController extends AbstractController
 
             usort(
                 $torrents,
-                fn ($a, $b) => strcmp($a['name'], $b['name'])
+                static fn ($a, $b) => strcmp($a['name'], $b['name'])
             );
 
             $backendAvailable = true;

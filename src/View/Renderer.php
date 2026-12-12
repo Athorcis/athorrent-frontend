@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Athorrent\View;
 
-use Exception;
+use InvalidArgumentException;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
@@ -48,8 +48,8 @@ readonly class Renderer
      */
     public function render(ViewType $type, string $name, array $parameters = []): string
     {
-        if (!in_array($type, [ViewType::Page, ViewType::Fragment])) {
-            throw new Exception('unsupported view type: ' . $type->value);
+        if (!in_array($type, [ViewType::Page, ViewType::Fragment], true)) {
+            throw new InvalidArgumentException('unsupported view type: ' . $type->value);
         }
 
         return $this->renderTemplate($type->value . 's/' . $name, $parameters);
