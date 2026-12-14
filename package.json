@@ -18,7 +18,7 @@
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-typescript": "^8.1.5",
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^6.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@stylistic/stylelint-plugin": "^6.0.2",
     "@symfony/ux-translator": "file:vendor/symfony/ux-translator/assets",
     "@symfony/webpack-encore": "^7.2.1",
