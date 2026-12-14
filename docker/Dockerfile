@@ -166,6 +166,12 @@ WORKDIR $RUN_DIR
 
 ARG BUILD_DIR
 COPY --chown=$RUN_USER --from=php-build $RUN_DIR $RUN_DIR
+
+RUN --mount=type=bind,source=composer.json,target=$RUN_DIR/composer.json \
+    --mount=type=bind,source=package.json,target=$RUN_DIR/package.json \
+    --mount=type=bind,source=scripts,target=$RUN_DIR/scripts \
+    composer check:linked-package-versions
+
 COPY --chown=$RUN_USER --from=yarn-build $BUILD_DIR/public/build $RUN_DIR/public/build
 
 RUN --mount=type=bind,from=lint,source=$BUILD_DIR/.lint-ok,target=/tmp/.lint-ok \

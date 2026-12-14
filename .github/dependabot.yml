@@ -12,6 +12,7 @@ updates:
     cooldown:
       default-days: 7
     ignore:
+      - dependency-name: "@symfony/ux-translator"
       - update-types: ["version-update:semver-major"]
   - package-ecosystem: "composer"
     directory: "/"

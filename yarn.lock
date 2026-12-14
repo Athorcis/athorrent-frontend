@@ -1851,15 +1851,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@symfony/ux-translator@file:vendor/symfony/ux-translator/assets::locator=athorrent-frontend%40workspace%3A.":
+"@symfony/ux-translator@npm:3.8.0":
   version: 3.8.0
-  resolution: "@symfony/ux-translator@file:vendor/symfony/ux-translator/assets#vendor/symfony/ux-translator/assets::hash=735833&locator=athorrent-frontend%40workspace%3A."
+  resolution: "@symfony/ux-translator@npm:3.8.0"
   peerDependencies:
     intl-messageformat: ^10.5.11
   peerDependenciesMeta:
     intl-messageformat:
       optional: false
-  checksum: 10/3ca762082df823ae9b9caf7df1b91abb187445618e827818e5dc2d47c24d388e14ca0aa2759b471127ba38c1a717c66e36ad16569df52624249cf2b7958ca863
+  checksum: 10/fcea6c0cf0586ab0b60303268d140c99639b24cc9e43d0166c3a5b27bf7fc82cfcd4cc6f1a8f14c95b172a2592969a8da392e756f5b4e85de6a757281d2cfd12
   languageName: node
   linkType: hard
 
@@ -2708,7 +2708,7 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     "@stylistic/eslint-plugin": "npm:^6.0.1"
     "@stylistic/stylelint-plugin": "npm:^6.0.2"
-    "@symfony/ux-translator": "file:vendor/symfony/ux-translator/assets"
+    "@symfony/ux-translator": "npm:3.8.0"
     "@symfony/webpack-encore": "npm:^7.2.1"
     "@types/node": "npm:^26.6.11"
     "@videojs/html": "npm:^10.8.0"

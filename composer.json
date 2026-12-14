@@ -108,9 +108,11 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
+            "@check:linked-package-versions",
             "@auto-scripts"
         ],
         "post-update-cmd": [
+            "@check:linked-package-versions",
             "@auto-scripts"
         ],
         "lint:php-cs-fixer": "php-cs-fixer fix --dry-run --diff --using-cache=no",
@@ -134,7 +136,8 @@
         "fix": [
             "@fix:php-cs-fixer",
             "@fix:twig-cs-fixer"
-        ]
+        ],
+        "check:linked-package-versions": "@php scripts/check-linked-package-versions.php"
     },
     "conflict": {
         "symfony/symfony": "*"
