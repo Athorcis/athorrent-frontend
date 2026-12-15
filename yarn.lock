@@ -2742,7 +2742,7 @@ __metadata:
     typescript-eslint: "npm:^8.75.0"
     typescript-http-client: "npm:~0.10.5"
     webpack: "npm:^5.113.0"
-    webpack-cli: "npm:^7.3.2"
+    webpack-cli: "npm:^7.3.3"
     webpack-notifier: "npm:^1.17.0"
   languageName: unknown
   linkType: soft
@@ -5953,9 +5953,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-cli@npm:^7.3.2":
-  version: 7.3.2
-  resolution: "webpack-cli@npm:7.3.2"
+"webpack-cli@npm:^7.3.3":
+  version: 7.3.3
+  resolution: "webpack-cli@npm:7.3.3"
   dependencies:
     "@discoveryjs/json-ext": "npm:^1.1.0"
     commander: "npm:^14.0.3"
@@ -5986,7 +5986,7 @@ __metadata:
       optional: true
   bin:
     webpack-cli: bin/cli.js
-  checksum: 10/bc1138a9409a603e3f3dd6be092cb63b2f43c6f061362efae9a14113a3270643b794c1ed278aa89f98f0b7cdb75d98845022ded577f9e101f80c79d03246810f
+  checksum: 10/68cfd27e241501534197bb5a30df56514694c684d04318f425ed9e2ad5ceb458fb1ee935d985ee1c5527ca3522a99dc21786bda98b313183d87ec820b103e107
   languageName: node
   linkType: hard
 
