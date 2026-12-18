@@ -2217,60 +2217,60 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@videojs/core@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/core@npm:10.8.0"
+"@videojs/core@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/core@npm:10.9.0"
   dependencies:
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/store": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
-    video.js: "npm:10.8.0"
-  checksum: 10/9e63ae287e352dd72c02daf9e0fdc46b58b5c78c261343a7fb91d381a17ab79879c5bee4a6ea61a7f3978b0b10ba13d8cba874a0fb096495d2f6492aba14aa50
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/store": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
+    video.js: "npm:10.9.0"
+  checksum: 10/6bf6d4f7be352e2e40611d3c36917750924871a8406f225e9ea3439bb5f9edfa5e52233745776ff4735babad6bb2e7e747b8602518f188b4822de207d444d4fc
   languageName: node
   linkType: hard
 
-"@videojs/element@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/element@npm:10.8.0"
+"@videojs/element@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/element@npm:10.9.0"
   dependencies:
     "@lit/context": "npm:^1.1.0"
-    "@videojs/utils": "npm:10.8.0"
-  checksum: 10/f7694c1b26b3f12583a000b910628bd3fd5e4a82d6c918360c5dcbabc3d433129f8449e10bc7fffa3f4444686cf21aa04afcecc67956d382db8ecdfc4ea7c929
+    "@videojs/utils": "npm:10.9.0"
+  checksum: 10/f4343e068008a267c65aa3187cfae55d428446f3a156e3d04d3dbf8e9af5dbb15bc37ccec32ffc15c08115e7c9fb9b485c6bd313b7d99f58dc70393eb57fe511
   languageName: node
   linkType: hard
 
-"@videojs/html@npm:^10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/html@npm:10.8.0"
+"@videojs/html@npm:^10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/html@npm:10.9.0"
   dependencies:
-    "@videojs/core": "npm:10.8.0"
-    "@videojs/element": "npm:10.8.0"
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/native-hls-video": "npm:10.8.0"
-    "@videojs/spf": "npm:10.8.0"
-    "@videojs/store": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
+    "@videojs/core": "npm:10.9.0"
+    "@videojs/element": "npm:10.9.0"
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/native-hls-video": "npm:10.9.0"
+    "@videojs/spf": "npm:10.9.0"
+    "@videojs/store": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
   peerDependencies:
-    "@videojs/cloudflare-video": 10.8.0
-    "@videojs/dailymotion-video": 10.8.0
-    "@videojs/dash-video": 10.8.0
-    "@videojs/google-analytics": 10.8.0
-    "@videojs/google-cast": 10.8.0
-    "@videojs/hlsjs-video": 10.8.0
-    "@videojs/hyperframes-video": 10.8.0
-    "@videojs/mixcloud-audio": 10.8.0
-    "@videojs/mux-audio": 10.8.0
-    "@videojs/mux-data": 10.8.0
-    "@videojs/mux-video": 10.8.0
-    "@videojs/playerjs-video": 10.8.0
-    "@videojs/shaka-video": 10.8.0
-    "@videojs/soundcloud-audio": 10.8.0
-    "@videojs/spotify-audio": 10.8.0
-    "@videojs/tiktok-video": 10.8.0
-    "@videojs/twitch-video": 10.8.0
-    "@videojs/vimeo-video": 10.8.0
-    "@videojs/wistia-video": 10.8.0
-    "@videojs/youtube-video": 10.8.0
+    "@videojs/cloudflare-video": 10.9.0
+    "@videojs/dailymotion-video": 10.9.0
+    "@videojs/dash-video": 10.9.0
+    "@videojs/google-analytics": 10.9.0
+    "@videojs/google-cast": 10.9.0
+    "@videojs/hlsjs-video": 10.9.0
+    "@videojs/hyperframes-video": 10.9.0
+    "@videojs/mixcloud-audio": 10.9.0
+    "@videojs/mux-audio": 10.9.0
+    "@videojs/mux-data": 10.9.0
+    "@videojs/mux-video": 10.9.0
+    "@videojs/playerjs-video": 10.9.0
+    "@videojs/shaka-video": 10.9.0
+    "@videojs/soundcloud-audio": 10.9.0
+    "@videojs/spotify-audio": 10.9.0
+    "@videojs/tiktok-video": 10.9.0
+    "@videojs/twitch-video": 10.9.0
+    "@videojs/vimeo-video": 10.9.0
+    "@videojs/wistia-video": 10.9.0
+    "@videojs/youtube-video": 10.9.0
   peerDependenciesMeta:
     "@videojs/cloudflare-video":
       optional: true
@@ -2312,64 +2312,64 @@ __metadata:
       optional: true
     "@videojs/youtube-video":
       optional: true
-  checksum: 10/ab52f419c3f83f10d62b71a3a9e13cb7602f2be37fce4098b48ea301783164b74dead9c0e6ccf5a3bf0dd7de5252d17c5385e815640668cb2351c3fc0ba47be7
+  checksum: 10/4f7179ad8fa49c16c532121e760a5fe16a578afeb17277b831cb0ff4c433e0b35f704c6a1b851a36e321c2346b7d10088322d33aa2b2a837f6f8e3c2b820420d
   languageName: node
   linkType: hard
 
-"@videojs/media@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/media@npm:10.8.0"
+"@videojs/media@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/media@npm:10.9.0"
   dependencies:
-    "@videojs/utils": "npm:10.8.0"
-  checksum: 10/1eaa2815a135362209d6613335b35363c8b70a3c56a8a4b5c46daad3aeb4a587a6e5fd0e496a8ef78f89b835433f719e04bb8470e4d64cc7d8cf5d91e9d9d55d
+    "@videojs/utils": "npm:10.9.0"
+  checksum: 10/feb9854e9aac80560b4beb3bccdddb43c874a86d0ce8545c500081c966d41f618afb8656419e5bbebf3c20508945f78db2d08bebeb913ef6df65c251b931061b
   languageName: node
   linkType: hard
 
-"@videojs/native-hls-video@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/native-hls-video@npm:10.8.0"
+"@videojs/native-hls-video@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/native-hls-video@npm:10.9.0"
   dependencies:
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/spf": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
-  checksum: 10/e2e59fe039298f883a1099a829b8c261553b37805b897883675910fb48538e615e455077f414c538414eb73c72327628ce65ca4cf9d098970271fb21019b416e
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/spf": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
+  checksum: 10/25f1d47afb3fb76458d8a313d65944cb607db0521362f2835cd8759ffb839137407c09183099de0edb80ad75c3f0ecfe277c45a86fc583a899c6de9aafec672f
   languageName: node
   linkType: hard
 
-"@videojs/spf@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/spf@npm:10.8.0"
+"@videojs/spf@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/spf@npm:10.9.0"
   dependencies:
     "@svta/cml-error-codes": "npm:^0.1.1"
     "@svta/cml-utils": "npm:^1.6.1"
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
     signal-polyfill: "npm:^0.2.2"
-  checksum: 10/50582be8cec7a20681cc4dc8750c1ef82ae2a8000efbaaeb94acd61279452e9d39b54ea99a55a5e12653b338dc7bbeb7fc076806952a8963ff6545725d64f504
+  checksum: 10/f01db199a8682347b01eafebaf4b05d4d1b3f223242bda16c69c10d993d1cb54bae84b48be009d1f8bdca88b32940aa08a3bf8a6ca32073b433eb59b5f1672e2
   languageName: node
   linkType: hard
 
-"@videojs/store@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/store@npm:10.8.0"
+"@videojs/store@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/store@npm:10.9.0"
   dependencies:
-    "@videojs/utils": "npm:10.8.0"
+    "@videojs/utils": "npm:10.9.0"
   peerDependencies:
-    "@videojs/element": 10.8.0
+    "@videojs/element": 10.9.0
     react: ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
     "@videojs/element":
       optional: true
     react:
       optional: true
-  checksum: 10/9f6c1c35247c4039fd281987e9ca9fb51b3dd6c126a67272ee6b4b9b520de0acc2415a3ba11f11eefc4d254fad89a2fd0605d412537994902b21e9d38ae730ca
+  checksum: 10/539b140bf8cc8c1882c36ab7916ffedb277c585a80032f4253307baf377aa2e5e9397c78263c5297872381403a14929fb914480caa5117642544aa248954fd90
   languageName: node
   linkType: hard
 
-"@videojs/utils@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/utils@npm:10.8.0"
-  checksum: 10/8660f26da3e493c749fedb9a315a0990585ba35c22131449b415dc2fe83f9ff7ab31d91b581a4db96ed94eff0610a274f62f98e6a2c33bc6029025cb26f1a6e2
+"@videojs/utils@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/utils@npm:10.9.0"
+  checksum: 10/784029b653dd96474e494582118149b43029332002329ab4921321eafea5e179068d8ea9561a61942370ccb466c5d1cf67c73352bd158c6717ea7524097da1ff
   languageName: node
   linkType: hard
 
@@ -2718,7 +2718,7 @@ __metadata:
     "@symfony/ux-translator": "npm:3.8.0"
     "@symfony/webpack-encore": "npm:^7.2.1"
     "@types/node": "npm:^26.6.11"
-    "@videojs/html": "npm:^10.8.0"
+    "@videojs/html": "npm:^10.9.0"
     autoprefixer: "npm:^10.7.1"
     commit-and-tag-version: "npm:^13.5.0"
     compression-webpack-plugin: "npm:^12.0.0"
@@ -5930,10 +5930,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"video.js@npm:10.8.0":
-  version: 10.8.0
-  resolution: "video.js@npm:10.8.0"
-  checksum: 10/6f4a3d867274e9092cf5c8272f0a96ab2e39f93386bd695177b3eee17ee547053d31e02c03a5167585e098685f876f65201010079e67b1a0d980e54584ca1460
+"video.js@npm:10.9.0":
+  version: 10.9.0
+  resolution: "video.js@npm:10.9.0"
+  checksum: 10/205d7cbc5dd6d9a83a785a4d086343fc00a8b15fd5a34730c294bdcdea8461722a9f0d5536429f6088f69a2daaf0656b84c12cad47b550120e26b45a4c4118ad
   languageName: node
   linkType: hard
 
