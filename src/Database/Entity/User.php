@@ -65,7 +65,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
     /**
      * @var Collection<string, Sharing>
      */
-    #[ORM\OneToMany(targetEntity: Sharing::class, mappedBy: 'user', indexBy: 'path', cascade: ['detach'], fetch: 'LAZY')]
+    #[ORM\OneToMany(targetEntity: Sharing::class, mappedBy: 'user', indexBy: 'path', cascade: ['detach'], fetch: 'LAZY', orphanRemoval: true)]
     #[Cache(usage: 'NONSTRICT_READ_WRITE')]
     // @phpstan-ignore property.onlyRead
     private Collection $sharings;
@@ -232,6 +232,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
     public function setSize(int $size): void
     {
         $this->size = (string) max(0, $size);
+    }
+
+    public function resetSize(): void
+    {
+        $this->size = null;
     }
 
     #[Deprecated]

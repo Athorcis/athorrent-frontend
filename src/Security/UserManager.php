@@ -30,7 +30,7 @@ readonly class UserManager
     /**
      * @param string|UserRole|UserRole[]|string[] $roles
      */
-    public function createUser(string $username, string $password, mixed $roles, ?string $clientIp = null): void
+    public function createUser(string $username, string $password, mixed $roles, ?string $clientIp = null): User
     {
         if ($username === '') {
             throw new InvalidArgumentException('Username cannot be empty.');
@@ -69,6 +69,8 @@ readonly class UserManager
             $this->removeUser($user, true);
             throw $e;
         }
+
+        return $user;
     }
 
     public function initUserDirs(User $user): void
