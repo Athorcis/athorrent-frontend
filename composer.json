@@ -79,6 +79,9 @@
         },
         "bump-after-update": true,
         "policy": {
+            "advisories": {
+                "block": false
+            },
             "cooldown": {
                 "period": "7days"
             }
