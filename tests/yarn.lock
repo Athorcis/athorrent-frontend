@@ -802,14 +802,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cypress-map@npm:^1.57.1":
-  version: 1.57.1
-  resolution: "cypress-map@npm:1.57.1"
+"cypress-map@npm:^1.59.0":
+  version: 1.59.0
+  resolution: "cypress-map@npm:1.59.0"
   dependencies:
     string-format: "npm:^2.0.0"
   peerDependencies:
     cypress: ">=12"
-  checksum: 10/435e3a81129836c8bbb31f88f088d03503c3673dc1375e903e7ae4b7b8683000d17471e12a82d2d2d47012c28a0242e0d2ad0fe781e403a38e8c99fade094acd
+  checksum: 10/43657c5e8b86d15535db71be01ec3c46e871efaa995a4a59748700f540053d56b786cd64cb6ffab6acf2532d9d5971324a321e53a0b8c4eb1cfa006cf754c5f4
   languageName: node
   linkType: hard
 
@@ -2265,7 +2265,7 @@ __metadata:
     "@types/node": "npm:26.6.11"
     adm-zip: "npm:^0.6.1"
     cypress: "npm:^16.5.0"
-    cypress-map: "npm:^1.57.1"
+    cypress-map: "npm:^1.59.0"
     eslint: "npm:^10.16.0"
     globals: "npm:^17.15.0"
     typescript: "npm:~6.0.3"
