@@ -27,6 +27,7 @@
         "react/async": "^4.3",
         "react/promise-timer": "^1.11.0",
         "seld/signal-handler": "^2.0.2",
+        "symfony/clock": "8.2.*",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2.12",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2db1cf28e6c15e28826caffe9560814b",
+    "content-hash": "7881309ed3cfd26ad7f595caea3653ab",
     "packages": [
         {
             "name": "clue/docker-react",

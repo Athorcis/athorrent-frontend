@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Athorrent\Security;
 
 use Athorrent\Database\Entity\User;
-use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
 use Symfony\Component\Security\Http\SecurityEvents;
@@ -21,7 +21,7 @@ readonly class LoginListener implements EventSubscriberInterface
     {
         $user = User::as($event->getAuthenticationToken()->getUser());
 
-        $user->setConnectionDateTime(new DateTimeImmutable());
+        $user->setConnectionDateTime(new DatePoint());
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();

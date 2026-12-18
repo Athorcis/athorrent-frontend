@@ -7,7 +7,6 @@ namespace Athorrent\Database\Entity;
 use Athorrent\Cache\KeyGenerator\CacheKeyGetterInterface;
 use Athorrent\Database\Repository\UserRepository;
 use Athorrent\Database\Type\UserRole;
-use DateTimeImmutable;
 use Deprecated;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -15,6 +14,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\Cache;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Security\Core\User\LegacyPasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -50,10 +50,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
     private ?string $salt = null;
 
     #[ORM\Column]
-    private DateTimeImmutable $creationDateTime;
+    private DatePoint $creationDateTime;
 
     #[ORM\Column(nullable: true)]
-    private ?DateTimeImmutable $connectionDateTime = null;
+    private ?DatePoint $connectionDateTime = null;
 
     /**
      * @var Collection<int, UserHasRole>
@@ -85,7 +85,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
 
     public function __construct()
     {
-        $this->creationDateTime = new DateTimeImmutable();
+        $this->creationDateTime = new DatePoint();
     }
 
     public function getId(): int
@@ -144,14 +144,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, CacheKe
 
     public function getConnectionTimestamp(): int
     {
-        if ($this->connectionDateTime instanceof DateTimeImmutable) {
+        if ($this->connectionDateTime instanceof DatePoint) {
             return $this->connectionDateTime->getTimestamp();
         }
 
         return 0;
     }
 
-    public function setConnectionDateTime(DateTimeImmutable $dateTime): void
+    public function setConnectionDateTime(DatePoint $dateTime): void
     {
         $this->connectionDateTime = $dateTime;
     }

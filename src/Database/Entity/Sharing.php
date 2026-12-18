@@ -6,8 +6,8 @@ namespace Athorrent\Database\Entity;
 
 use Athorrent\Cache\KeyGenerator\CacheKeyGetterInterface;
 use Athorrent\Database\Repository\SharingRepository;
-use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\UniqueConstraint(columns: ['user_id', 'path'])]
@@ -33,7 +33,7 @@ class Sharing implements CacheKeyGetterInterface
     private string $pathPrefix;
 
     #[ORM\Column]
-    private DateTimeImmutable $creationDateTime;
+    private DatePoint $creationDateTime;
 
     public function __construct(User $user, string $path)
     {
@@ -41,7 +41,7 @@ class Sharing implements CacheKeyGetterInterface
         $this->user = $user;
         $this->path = $path;
         $this->pathPrefix = mb_substr($path, 0, self::PATH_PREFIX_LENGTH);
-        $this->creationDateTime = new DateTimeImmutable();
+        $this->creationDateTime = new DatePoint();
     }
 
     public function getId(): Uuid
@@ -64,7 +64,7 @@ class Sharing implements CacheKeyGetterInterface
         return $this->path;
     }
 
-    public function getCreationDateTime(): DateTimeImmutable
+    public function getCreationDateTime(): DatePoint
     {
         return $this->creationDateTime;
     }
