@@ -4,10 +4,10 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "adm-zip": "^0.6.1",
-    "cypress": "^16.5.0",
-    "cypress-map": "^1.57.1",
+    "cypress": "^16.5.1",
+    "cypress-map": "^1.59.0",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "typescript": "~6.0.3",

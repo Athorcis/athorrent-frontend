@@ -1253,7 +1253,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@conventional-changelog/git-client@npm:^3.1.0, @conventional-changelog/git-client@npm:^3.1.2":
+"@conventional-changelog/git-client@npm:^3.1.2, @conventional-changelog/git-client@npm:^3.2.0":
   version: 3.2.0
   resolution: "@conventional-changelog/git-client@npm:3.2.0"
   dependencies:
@@ -1272,14 +1272,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@conventional-changelog/template@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@conventional-changelog/template@npm:1.4.0"
-  checksum: 10/dac527b0eb01ff4b2457b560f3fb61e24c8797cd5e7cafe4d4561454352714d8aec4d39092a15da068fc082878b1713a589cfd8471267f340f9a78c28057d74b
-  languageName: node
-  linkType: hard
-
-"@conventional-changelog/template@npm:^1.4.0":
+"@conventional-changelog/template@npm:1.4.1, @conventional-changelog/template@npm:^1.4.0":
   version: 1.4.1
   resolution: "@conventional-changelog/template@npm:1.4.1"
   checksum: 10/330db857f8652aed2882fd8b53913d83ae6aa5942168fa17a0908e1a5667d6f80499032c0dec81e3caa0640353fadde3a15c15c701578a57cd2a229a8cf461d7
@@ -1851,15 +1844,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@symfony/ux-translator@npm:3.8.0":
-  version: 3.8.0
-  resolution: "@symfony/ux-translator@npm:3.8.0"
+"@symfony/ux-translator@npm:3.9.0":
+  version: 3.9.0
+  resolution: "@symfony/ux-translator@npm:3.9.0"
   peerDependencies:
     intl-messageformat: ^10.5.11
   peerDependenciesMeta:
     intl-messageformat:
       optional: false
-  checksum: 10/fcea6c0cf0586ab0b60303268d140c99639b24cc9e43d0166c3a5b27bf7fc82cfcd4cc6f1a8f14c95b172a2592969a8da392e756f5b4e85de6a757281d2cfd12
+  checksum: 10/5ac45f33b6631bb54f931cc20e2c2cf92f8d32a937c48563a39d16d9872e5547fe97db0748b0f01e4a426bd3c742cd0e9dbe13e954324d27d7135576097049ba
   languageName: node
   linkType: hard
 
@@ -2062,12 +2055,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^26.6.11":
-  version: 26.6.11
-  resolution: "@types/node@npm:26.6.11"
+"@types/node@npm:^26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10/684887f6f6d1fec32605d9707a11614ededc482b270708d7da0aad6ef2a8641d3aad52c060178450373f88d770743cd43f0d43f9d977da6813b020639e800f58
+  checksum: 10/118a36a9f5d69ca8b2d4e7ced7ea3c79d283f6be064da4775235c7bc0917cb44257be1d4e75811da494a7434e52a7c687a0c1513b01ddd4197385e2ce1f40fe2
   languageName: node
   linkType: hard
 
@@ -2217,60 +2210,60 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@videojs/core@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/core@npm:10.8.0"
+"@videojs/core@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/core@npm:10.9.0"
   dependencies:
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/store": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
-    video.js: "npm:10.8.0"
-  checksum: 10/9e63ae287e352dd72c02daf9e0fdc46b58b5c78c261343a7fb91d381a17ab79879c5bee4a6ea61a7f3978b0b10ba13d8cba874a0fb096495d2f6492aba14aa50
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/store": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
+    video.js: "npm:10.9.0"
+  checksum: 10/6bf6d4f7be352e2e40611d3c36917750924871a8406f225e9ea3439bb5f9edfa5e52233745776ff4735babad6bb2e7e747b8602518f188b4822de207d444d4fc
   languageName: node
   linkType: hard
 
-"@videojs/element@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/element@npm:10.8.0"
+"@videojs/element@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/element@npm:10.9.0"
   dependencies:
     "@lit/context": "npm:^1.1.0"
-    "@videojs/utils": "npm:10.8.0"
-  checksum: 10/f7694c1b26b3f12583a000b910628bd3fd5e4a82d6c918360c5dcbabc3d433129f8449e10bc7fffa3f4444686cf21aa04afcecc67956d382db8ecdfc4ea7c929
+    "@videojs/utils": "npm:10.9.0"
+  checksum: 10/f4343e068008a267c65aa3187cfae55d428446f3a156e3d04d3dbf8e9af5dbb15bc37ccec32ffc15c08115e7c9fb9b485c6bd313b7d99f58dc70393eb57fe511
   languageName: node
   linkType: hard
 
-"@videojs/html@npm:^10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/html@npm:10.8.0"
+"@videojs/html@npm:^10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/html@npm:10.9.0"
   dependencies:
-    "@videojs/core": "npm:10.8.0"
-    "@videojs/element": "npm:10.8.0"
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/native-hls-video": "npm:10.8.0"
-    "@videojs/spf": "npm:10.8.0"
-    "@videojs/store": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
+    "@videojs/core": "npm:10.9.0"
+    "@videojs/element": "npm:10.9.0"
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/native-hls-video": "npm:10.9.0"
+    "@videojs/spf": "npm:10.9.0"
+    "@videojs/store": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
   peerDependencies:
-    "@videojs/cloudflare-video": 10.8.0
-    "@videojs/dailymotion-video": 10.8.0
-    "@videojs/dash-video": 10.8.0
-    "@videojs/google-analytics": 10.8.0
-    "@videojs/google-cast": 10.8.0
-    "@videojs/hlsjs-video": 10.8.0
-    "@videojs/hyperframes-video": 10.8.0
-    "@videojs/mixcloud-audio": 10.8.0
-    "@videojs/mux-audio": 10.8.0
-    "@videojs/mux-data": 10.8.0
-    "@videojs/mux-video": 10.8.0
-    "@videojs/playerjs-video": 10.8.0
-    "@videojs/shaka-video": 10.8.0
-    "@videojs/soundcloud-audio": 10.8.0
-    "@videojs/spotify-audio": 10.8.0
-    "@videojs/tiktok-video": 10.8.0
-    "@videojs/twitch-video": 10.8.0
-    "@videojs/vimeo-video": 10.8.0
-    "@videojs/wistia-video": 10.8.0
-    "@videojs/youtube-video": 10.8.0
+    "@videojs/cloudflare-video": 10.9.0
+    "@videojs/dailymotion-video": 10.9.0
+    "@videojs/dash-video": 10.9.0
+    "@videojs/google-analytics": 10.9.0
+    "@videojs/google-cast": 10.9.0
+    "@videojs/hlsjs-video": 10.9.0
+    "@videojs/hyperframes-video": 10.9.0
+    "@videojs/mixcloud-audio": 10.9.0
+    "@videojs/mux-audio": 10.9.0
+    "@videojs/mux-data": 10.9.0
+    "@videojs/mux-video": 10.9.0
+    "@videojs/playerjs-video": 10.9.0
+    "@videojs/shaka-video": 10.9.0
+    "@videojs/soundcloud-audio": 10.9.0
+    "@videojs/spotify-audio": 10.9.0
+    "@videojs/tiktok-video": 10.9.0
+    "@videojs/twitch-video": 10.9.0
+    "@videojs/vimeo-video": 10.9.0
+    "@videojs/wistia-video": 10.9.0
+    "@videojs/youtube-video": 10.9.0
   peerDependenciesMeta:
     "@videojs/cloudflare-video":
       optional: true
@@ -2312,64 +2305,64 @@ __metadata:
       optional: true
     "@videojs/youtube-video":
       optional: true
-  checksum: 10/ab52f419c3f83f10d62b71a3a9e13cb7602f2be37fce4098b48ea301783164b74dead9c0e6ccf5a3bf0dd7de5252d17c5385e815640668cb2351c3fc0ba47be7
+  checksum: 10/4f7179ad8fa49c16c532121e760a5fe16a578afeb17277b831cb0ff4c433e0b35f704c6a1b851a36e321c2346b7d10088322d33aa2b2a837f6f8e3c2b820420d
   languageName: node
   linkType: hard
 
-"@videojs/media@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/media@npm:10.8.0"
+"@videojs/media@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/media@npm:10.9.0"
   dependencies:
-    "@videojs/utils": "npm:10.8.0"
-  checksum: 10/1eaa2815a135362209d6613335b35363c8b70a3c56a8a4b5c46daad3aeb4a587a6e5fd0e496a8ef78f89b835433f719e04bb8470e4d64cc7d8cf5d91e9d9d55d
+    "@videojs/utils": "npm:10.9.0"
+  checksum: 10/feb9854e9aac80560b4beb3bccdddb43c874a86d0ce8545c500081c966d41f618afb8656419e5bbebf3c20508945f78db2d08bebeb913ef6df65c251b931061b
   languageName: node
   linkType: hard
 
-"@videojs/native-hls-video@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/native-hls-video@npm:10.8.0"
+"@videojs/native-hls-video@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/native-hls-video@npm:10.9.0"
   dependencies:
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/spf": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
-  checksum: 10/e2e59fe039298f883a1099a829b8c261553b37805b897883675910fb48538e615e455077f414c538414eb73c72327628ce65ca4cf9d098970271fb21019b416e
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/spf": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
+  checksum: 10/25f1d47afb3fb76458d8a313d65944cb607db0521362f2835cd8759ffb839137407c09183099de0edb80ad75c3f0ecfe277c45a86fc583a899c6de9aafec672f
   languageName: node
   linkType: hard
 
-"@videojs/spf@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/spf@npm:10.8.0"
+"@videojs/spf@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/spf@npm:10.9.0"
   dependencies:
     "@svta/cml-error-codes": "npm:^0.1.1"
     "@svta/cml-utils": "npm:^1.6.1"
-    "@videojs/media": "npm:10.8.0"
-    "@videojs/utils": "npm:10.8.0"
+    "@videojs/media": "npm:10.9.0"
+    "@videojs/utils": "npm:10.9.0"
     signal-polyfill: "npm:^0.2.2"
-  checksum: 10/50582be8cec7a20681cc4dc8750c1ef82ae2a8000efbaaeb94acd61279452e9d39b54ea99a55a5e12653b338dc7bbeb7fc076806952a8963ff6545725d64f504
+  checksum: 10/f01db199a8682347b01eafebaf4b05d4d1b3f223242bda16c69c10d993d1cb54bae84b48be009d1f8bdca88b32940aa08a3bf8a6ca32073b433eb59b5f1672e2
   languageName: node
   linkType: hard
 
-"@videojs/store@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/store@npm:10.8.0"
+"@videojs/store@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/store@npm:10.9.0"
   dependencies:
-    "@videojs/utils": "npm:10.8.0"
+    "@videojs/utils": "npm:10.9.0"
   peerDependencies:
-    "@videojs/element": 10.8.0
+    "@videojs/element": 10.9.0
     react: ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
     "@videojs/element":
       optional: true
     react:
       optional: true
-  checksum: 10/9f6c1c35247c4039fd281987e9ca9fb51b3dd6c126a67272ee6b4b9b520de0acc2415a3ba11f11eefc4d254fad89a2fd0605d412537994902b21e9d38ae730ca
+  checksum: 10/539b140bf8cc8c1882c36ab7916ffedb277c585a80032f4253307baf377aa2e5e9397c78263c5297872381403a14929fb914480caa5117642544aa248954fd90
   languageName: node
   linkType: hard
 
-"@videojs/utils@npm:10.8.0":
-  version: 10.8.0
-  resolution: "@videojs/utils@npm:10.8.0"
-  checksum: 10/8660f26da3e493c749fedb9a315a0990585ba35c22131449b415dc2fe83f9ff7ab31d91b581a4db96ed94eff0610a274f62f98e6a2c33bc6029025cb26f1a6e2
+"@videojs/utils@npm:10.9.0":
+  version: 10.9.0
+  resolution: "@videojs/utils@npm:10.9.0"
+  checksum: 10/784029b653dd96474e494582118149b43029332002329ab4921321eafea5e179068d8ea9561a61942370ccb466c5d1cf67c73352bd158c6717ea7524097da1ff
   languageName: node
   linkType: hard
 
@@ -2715,16 +2708,16 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
     "@stylistic/stylelint-plugin": "npm:^6.0.2"
-    "@symfony/ux-translator": "npm:3.8.0"
+    "@symfony/ux-translator": "npm:3.9.0"
     "@symfony/webpack-encore": "npm:^7.2.1"
-    "@types/node": "npm:^26.6.11"
-    "@videojs/html": "npm:^10.8.0"
+    "@types/node": "npm:^26.6.12"
+    "@videojs/html": "npm:^10.9.0"
     autoprefixer: "npm:^10.7.1"
-    commit-and-tag-version: "npm:^13.5.0"
+    commit-and-tag-version: "npm:^13.6.0"
     compression-webpack-plugin: "npm:^12.0.0"
     conventional-changelog-conventionalcommits: "npm:^10.4.1"
     conventional-commits-filter: "npm:^6.0.1"
-    conventional-commits-parser: "npm:^7.1.4"
+    conventional-commits-parser: "npm:^7.1.5"
     dropzone: "npm:~6.3.5"
     eslint: "npm:^10.16.0"
     intl-messageformat: "npm:^12.2.1"
@@ -2732,7 +2725,7 @@ __metadata:
     postcss: "npm:^8.5.34"
     postcss-loader: "npm:^8.2.2"
     postcss-media-minmax: "npm:^5.0.0"
-    sass-embedded: "npm:^1.108.2"
+    sass-embedded: "npm:^1.109.0"
     sass-loader: "npm:^17.1.1"
     stylelint: "npm:~18.2.0"
     stylelint-config-standard-scss: "npm:^18.0.0"
@@ -2742,7 +2735,7 @@ __metadata:
     typescript-eslint: "npm:^8.75.0"
     typescript-http-client: "npm:~0.10.5"
     webpack: "npm:^5.113.0"
-    webpack-cli: "npm:^7.3.2"
+    webpack-cli: "npm:^7.3.3"
     webpack-notifier: "npm:^1.17.0"
   languageName: unknown
   linkType: soft
@@ -3044,29 +3037,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commit-and-tag-version@npm:^13.5.0":
-  version: 13.5.0
-  resolution: "commit-and-tag-version@npm:13.5.0"
+"commit-and-tag-version@npm:^13.6.0":
+  version: 13.6.0
+  resolution: "commit-and-tag-version@npm:13.6.0"
   dependencies:
     "@conventional-changelog/git-client": "npm:3.1.0"
-    "@conventional-changelog/template": "npm:1.4.0"
+    "@conventional-changelog/template": "npm:1.4.1"
     chalk: "npm:^6.0.1"
     conventional-changelog: "npm:8.1.3"
     conventional-changelog-config-spec: "npm:2.1.0"
-    conventional-changelog-conventionalcommits: "npm:10.4.0"
-    conventional-recommended-bump: "npm:12.1.0"
+    conventional-changelog-conventionalcommits: "npm:10.4.1"
+    conventional-recommended-bump: "npm:12.1.1"
     detect-indent: "npm:^7.0.2"
     detect-newline: "npm:^4.0.1"
     dotgitignore: "npm:^2.1.0"
-    fast-xml-parser: "npm:^5.11.2"
+    fast-xml-parser: "npm:^5.12.1"
     figures: "npm:^6.1.0"
     find-up: "npm:^8.0.0"
-    semver: "npm:^7.7.2"
-    yaml: "npm:^2.9.0"
+    semver: "npm:^7.8.6"
+    yaml: "npm:^2.9.1"
     yargs: "npm:^18.2.0"
   bin:
     commit-and-tag-version: bin/cli.js
-  checksum: 10/0c71b4956b58e4d2bb2c64b42f30619a669632ff664dac20e295d6f6e1a05d3397c7476dd8b964ce2b15218aeb95a9f3984497b68159f8ec129dcd0c2d1432d1
+  checksum: 10/1025f5dd29f6b110abd413ea62a8fb643a53e9d8b50865a179ef93d67d647ce80ded63d96a3c0604d289afb6eb2bf33538112a6c43f6db57f9de15369995873f
   languageName: node
   linkType: hard
 
@@ -3103,16 +3096,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"conventional-changelog-conventionalcommits@npm:10.4.0":
-  version: 10.4.0
-  resolution: "conventional-changelog-conventionalcommits@npm:10.4.0"
-  dependencies:
-    "@conventional-changelog/template": "npm:^1.4.0"
-  checksum: 10/e277c5e7226fc108478d5b67c6a581673b3443e022cfa3eea300e6ddf2683a93690048f9f07fb4e24b01ef174ab77c6cf04406b21afb70f9de5a7a61cb6acecf
-  languageName: node
-  linkType: hard
-
-"conventional-changelog-conventionalcommits@npm:^10.4.1":
+"conventional-changelog-conventionalcommits@npm:10.4.1, conventional-changelog-conventionalcommits@npm:^10.4.1":
   version: 10.4.1
   resolution: "conventional-changelog-conventionalcommits@npm:10.4.1"
   dependencies:
@@ -3169,7 +3153,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"conventional-commits-parser@npm:^7.1.0, conventional-commits-parser@npm:^7.1.2, conventional-commits-parser@npm:^7.1.4":
+"conventional-commits-parser@npm:^7.1.2, conventional-commits-parser@npm:^7.1.4":
   version: 7.1.4
   resolution: "conventional-commits-parser@npm:7.1.4"
   dependencies:
@@ -3181,18 +3165,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"conventional-recommended-bump@npm:12.1.0":
-  version: 12.1.0
-  resolution: "conventional-recommended-bump@npm:12.1.0"
+"conventional-commits-parser@npm:^7.1.5":
+  version: 7.1.5
+  resolution: "conventional-commits-parser@npm:7.1.5"
   dependencies:
-    "@conventional-changelog/git-client": "npm:^3.1.0"
+    "@simple-libs/stream-utils": "npm:^2.0.0"
+    argue-cli: "npm:^3.1.0"
+  bin:
+    conventional-commits-parser: ./dist/cli/index.js
+  checksum: 10/7fed5fec3fd49db1b534cb468e3ec7768a9ccebdb6c74cd6e1c68af75e5cadf79ab8d779e24b0a04daf9ee88067417a38e01c365e54cb4a9a48c991438a86020
+  languageName: node
+  linkType: hard
+
+"conventional-recommended-bump@npm:12.1.1":
+  version: 12.1.1
+  resolution: "conventional-recommended-bump@npm:12.1.1"
+  dependencies:
+    "@conventional-changelog/git-client": "npm:^3.2.0"
     argue-cli: "npm:^3.1.0"
     conventional-changelog-preset-loader: "npm:^6.0.1"
     conventional-commits-filter: "npm:^6.0.1"
-    conventional-commits-parser: "npm:^7.1.0"
+    conventional-commits-parser: "npm:^7.1.4"
   bin:
     conventional-recommended-bump: ./dist/cli/index.js
-  checksum: 10/48819c690c81aa00411b4491cc0bf13f42a3aec07f3cea16bb3ca6b6ea7d5479c3406561f364ff66e210fa81d4a6bd9fe749df32ff9c4ab8964533bbab634081
+  checksum: 10/ff1a80edc1b11a441c604aa08277570a045da9d77efb11b70aa0f85908c47ba0b855dea34b19bdfce8ec06addab9bf10e97f03cb5fe5239e08450616a31fad1e
   languageName: node
   linkType: hard
 
@@ -3700,7 +3696,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-xml-parser@npm:^5.11.2":
+"fast-xml-parser@npm:^5.12.1":
   version: 5.12.1
   resolution: "fast-xml-parser@npm:5.12.1"
   dependencies:
@@ -5032,162 +5028,162 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass-embedded-all-unknown@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-all-unknown@npm:1.108.2"
+"sass-embedded-all-unknown@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-all-unknown@npm:1.109.0"
   dependencies:
-    sass: "npm:1.108.2"
+    sass: "npm:1.109.0"
   conditions: (!cpu=arm | !cpu=arm64 | !cpu=riscv64 | !cpu=x64)
   languageName: node
   linkType: hard
 
-"sass-embedded-android-arm64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-android-arm64@npm:1.108.2"
+"sass-embedded-android-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-arm64@npm:1.109.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"sass-embedded-android-arm@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-android-arm@npm:1.108.2"
+"sass-embedded-android-arm@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-arm@npm:1.109.0"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"sass-embedded-android-riscv64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-android-riscv64@npm:1.108.2"
+"sass-embedded-android-riscv64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-riscv64@npm:1.109.0"
   conditions: os=android & cpu=riscv64
   languageName: node
   linkType: hard
 
-"sass-embedded-android-x64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-android-x64@npm:1.108.2"
+"sass-embedded-android-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-x64@npm:1.109.0"
   conditions: os=android & cpu=x64
   languageName: node
   linkType: hard
 
-"sass-embedded-darwin-arm64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-darwin-arm64@npm:1.108.2"
+"sass-embedded-darwin-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-darwin-arm64@npm:1.109.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"sass-embedded-darwin-x64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-darwin-x64@npm:1.108.2"
+"sass-embedded-darwin-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-darwin-x64@npm:1.109.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-arm64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-arm64@npm:1.108.2"
+"sass-embedded-linux-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-arm64@npm:1.109.0"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-arm@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-arm@npm:1.108.2"
+"sass-embedded-linux-arm@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-arm@npm:1.109.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-musl-arm64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-musl-arm64@npm:1.108.2"
+"sass-embedded-linux-musl-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-arm64@npm:1.109.0"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-musl-arm@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-musl-arm@npm:1.108.2"
+"sass-embedded-linux-musl-arm@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-arm@npm:1.109.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-musl-riscv64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-musl-riscv64@npm:1.108.2"
+"sass-embedded-linux-musl-riscv64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-riscv64@npm:1.109.0"
   conditions: os=linux & cpu=riscv64
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-musl-x64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-musl-x64@npm:1.108.2"
+"sass-embedded-linux-musl-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-x64@npm:1.109.0"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-riscv64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-riscv64@npm:1.108.2"
+"sass-embedded-linux-riscv64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-riscv64@npm:1.109.0"
   conditions: os=linux & cpu=riscv64
   languageName: node
   linkType: hard
 
-"sass-embedded-linux-x64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-linux-x64@npm:1.108.2"
+"sass-embedded-linux-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-x64@npm:1.109.0"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"sass-embedded-unknown-all@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-unknown-all@npm:1.108.2"
+"sass-embedded-unknown-all@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-unknown-all@npm:1.109.0"
   dependencies:
-    sass: "npm:1.108.2"
+    sass: "npm:1.109.0"
   conditions: (!os=android | !os=darwin | !os=linux | !os=win32)
   languageName: node
   linkType: hard
 
-"sass-embedded-win32-arm64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-win32-arm64@npm:1.108.2"
+"sass-embedded-win32-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-win32-arm64@npm:1.109.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"sass-embedded-win32-x64@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded-win32-x64@npm:1.108.2"
+"sass-embedded-win32-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-win32-x64@npm:1.109.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"sass-embedded@npm:^1.108.2":
-  version: 1.108.2
-  resolution: "sass-embedded@npm:1.108.2"
+"sass-embedded@npm:^1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded@npm:1.109.0"
   dependencies:
     "@bufbuild/protobuf": "npm:^2.5.0"
     colorjs.io: "npm:^0.7.0"
     immutable: "npm:^5.1.5"
     rxjs: "npm:^7.4.0"
-    sass-embedded-all-unknown: "npm:1.108.2"
-    sass-embedded-android-arm: "npm:1.108.2"
-    sass-embedded-android-arm64: "npm:1.108.2"
-    sass-embedded-android-riscv64: "npm:1.108.2"
-    sass-embedded-android-x64: "npm:1.108.2"
-    sass-embedded-darwin-arm64: "npm:1.108.2"
-    sass-embedded-darwin-x64: "npm:1.108.2"
-    sass-embedded-linux-arm: "npm:1.108.2"
-    sass-embedded-linux-arm64: "npm:1.108.2"
-    sass-embedded-linux-musl-arm: "npm:1.108.2"
-    sass-embedded-linux-musl-arm64: "npm:1.108.2"
-    sass-embedded-linux-musl-riscv64: "npm:1.108.2"
-    sass-embedded-linux-musl-x64: "npm:1.108.2"
-    sass-embedded-linux-riscv64: "npm:1.108.2"
-    sass-embedded-linux-x64: "npm:1.108.2"
-    sass-embedded-unknown-all: "npm:1.108.2"
-    sass-embedded-win32-arm64: "npm:1.108.2"
-    sass-embedded-win32-x64: "npm:1.108.2"
+    sass-embedded-all-unknown: "npm:1.109.0"
+    sass-embedded-android-arm: "npm:1.109.0"
+    sass-embedded-android-arm64: "npm:1.109.0"
+    sass-embedded-android-riscv64: "npm:1.109.0"
+    sass-embedded-android-x64: "npm:1.109.0"
+    sass-embedded-darwin-arm64: "npm:1.109.0"
+    sass-embedded-darwin-x64: "npm:1.109.0"
+    sass-embedded-linux-arm: "npm:1.109.0"
+    sass-embedded-linux-arm64: "npm:1.109.0"
+    sass-embedded-linux-musl-arm: "npm:1.109.0"
+    sass-embedded-linux-musl-arm64: "npm:1.109.0"
+    sass-embedded-linux-musl-riscv64: "npm:1.109.0"
+    sass-embedded-linux-musl-x64: "npm:1.109.0"
+    sass-embedded-linux-riscv64: "npm:1.109.0"
+    sass-embedded-linux-x64: "npm:1.109.0"
+    sass-embedded-unknown-all: "npm:1.109.0"
+    sass-embedded-win32-arm64: "npm:1.109.0"
+    sass-embedded-win32-x64: "npm:1.109.0"
     supports-color: "npm:^8.1.1"
     sync-child-process: "npm:^1.0.2"
     varint: "npm:^6.0.0"
@@ -5230,7 +5226,7 @@ __metadata:
       optional: true
   bin:
     sass: dist/bin/sass.js
-  checksum: 10/8b58ee82f26e4c8b5171a3c159a5b042a0146314c23197820472948847bb2e08a489203f537d6bf186f65303a3659c0ac706f4e31ce65473f4419c71e0864d6e
+  checksum: 10/5725a50cfc74febf186497ad612bd0ef74a9962f68135c484844e690400d17c75ccc7371b5c1ec7cd7793692b89ea3abba20db02ea4f508d9e8c3613c5bafe29
   languageName: node
   linkType: hard
 
@@ -5255,9 +5251,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:1.108.2":
-  version: 1.108.2
-  resolution: "sass@npm:1.108.2"
+"sass@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass@npm:1.109.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -5268,7 +5264,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10/44df98c784b0674281833cfcf516cc4474d9efb4d2d62dd045930b2e42b95326b8aaa0d4f41767aeed2ece51d15167028e7213794886d9aff29c2274356d56ef
+  checksum: 10/7ad04d771fabe06738d32e865ab6f0c7f35dd93cac29fc5ea2a5ca6ad8f54fcec1612f66f2bb5650cf33bdf679eb654531d193679e3d91d0516d012c14495ac0
   languageName: node
   linkType: hard
 
@@ -5327,7 +5323,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.3.2, semver@npm:^7.5.2, semver@npm:^7.5.4, semver@npm:^7.6.2, semver@npm:^7.7.2, semver@npm:^7.7.3, semver@npm:^7.8.5":
+"semver@npm:^7.3.2, semver@npm:^7.5.2, semver@npm:^7.5.4, semver@npm:^7.6.2, semver@npm:^7.7.3, semver@npm:^7.8.5, semver@npm:^7.8.6":
   version: 7.8.6
   resolution: "semver@npm:7.8.6"
   bin:
@@ -5930,10 +5926,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"video.js@npm:10.8.0":
-  version: 10.8.0
-  resolution: "video.js@npm:10.8.0"
-  checksum: 10/6f4a3d867274e9092cf5c8272f0a96ab2e39f93386bd695177b3eee17ee547053d31e02c03a5167585e098685f876f65201010079e67b1a0d980e54584ca1460
+"video.js@npm:10.9.0":
+  version: 10.9.0
+  resolution: "video.js@npm:10.9.0"
+  checksum: 10/205d7cbc5dd6d9a83a785a4d086343fc00a8b15fd5a34730c294bdcdea8461722a9f0d5536429f6088f69a2daaf0656b84c12cad47b550120e26b45a4c4118ad
   languageName: node
   linkType: hard
 
@@ -5953,9 +5949,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-cli@npm:^7.3.2":
-  version: 7.3.2
-  resolution: "webpack-cli@npm:7.3.2"
+"webpack-cli@npm:^7.3.3":
+  version: 7.3.3
+  resolution: "webpack-cli@npm:7.3.3"
   dependencies:
     "@discoveryjs/json-ext": "npm:^1.1.0"
     commander: "npm:^14.0.3"
@@ -5986,7 +5982,7 @@ __metadata:
       optional: true
   bin:
     webpack-cli: bin/cli.js
-  checksum: 10/bc1138a9409a603e3f3dd6be092cb63b2f43c6f061362efae9a14113a3270643b794c1ed278aa89f98f0b7cdb75d98845022ded577f9e101f80c79d03246810f
+  checksum: 10/68cfd27e241501534197bb5a30df56514694c684d04318f425ed9e2ad5ceb458fb1ee935d985ee1c5527ca3522a99dc21786bda98b313183d87ec820b103e107
   languageName: node
   linkType: hard
 
@@ -6124,7 +6120,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml@npm:^2.9.0":
+"yaml@npm:^2.9.1":
   version: 2.9.1
   resolution: "yaml@npm:2.9.1"
   bin:
