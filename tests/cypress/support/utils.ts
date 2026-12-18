@@ -56,6 +56,10 @@ export function resetTestData() {
     });
 }
 
+export function userRow(username: string) {
+    return cy.get('tr.user').filter((_, row) => row.querySelector('.user-name')?.textContent?.trim() === username);
+}
+
 export function createUser(username: string, password: string) {
     cy.visit(pathWithLocale('/administration/users/add'));
 
@@ -64,7 +68,7 @@ export function createUser(username: string, password: string) {
     cy.get('#add_user_role').select(0);
     cy.get('#add_user_add').click();
 
-    cy.get('#user-2 > .user-name').should('have.text', username);
+    userRow(username).find('.user-name').should('have.text', username);
 }
 
 export function createAltUser() {
