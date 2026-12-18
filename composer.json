@@ -146,6 +146,9 @@
         "symfony": {
             "allow-contrib": true,
             "require": "8.2.*"
+        },
+        "symfony/flex": {
+            "synchronize_package_json": false
         }
     }
 }
