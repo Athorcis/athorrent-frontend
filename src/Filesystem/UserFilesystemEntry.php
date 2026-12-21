@@ -80,7 +80,6 @@ class UserFilesystemEntry extends SubFilesystemEntry implements CacheKeyGetterIn
             if ($sharingId !== null) {
                 $rawKey .= "\0" . $sharingId;
             }
-
         }
 
         return base64_encode($rawKey);
