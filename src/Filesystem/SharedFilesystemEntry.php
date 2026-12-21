@@ -31,4 +31,9 @@ class SharedFilesystemEntry extends TorrentFilesystemEntry
 
         return parent::readDirectory($includeParentDirectory);
     }
+
+    protected function getRawCacheKey(): string
+    {
+        return $this->filesystem->getSharing()->getId() . "\0" . parent::getRawCacheKey();
+    }
 }
