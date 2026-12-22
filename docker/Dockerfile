@@ -37,7 +37,7 @@ RUN set -eux; \
     chmod 0755 /usr/local/bin/yarn; \
     rm /tmp/yarn.zip
 
-FROM docker.io/php:8.5.13-fpm@sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9 AS base
+FROM docker.io/php:8.5.14-fpm@sha256:e4a0ce80fc551507e3cd4181d23bb29f6fcc7dd1e03421126abe57a5603320a2 AS base
 
 RUN --mount=type=bind,from=ipe,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
     /install-php-extensions \
@@ -214,7 +214,7 @@ LABEL org.opencontainers.image.title="Athorrent PHP" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.revision="${GIT_REVISION}" \
-      org.opencontainers.image.base.name="docker.io/php:8.5.12-fpm" \
+      org.opencontainers.image.base.name="docker.io/php:8.5.14-fpm" \
       org.opencontainers.image.created="${IMAGE_CREATED}"
 
 COPY docker/conf/php/prod.ini /usr/local/etc/php/conf.d/
