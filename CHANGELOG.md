@@ -2,6 +2,62 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.1.2](https://github.com/athorcis/athorrent-frontend/compare/v3.1.1...v3.1.2) (2026-12-22)
+
+### Bug Fixes
+
+* prevent cache from serving stale shared links ([d47b36e](https://github.com/athorcis/athorrent-frontend/commit/d47b36e77178ff315219380ef71c67b2c03f37f6))
+* prevent twig cache from being reused between user files and shared files ([5717a39](https://github.com/athorcis/athorrent-frontend/commit/5717a39848d08d29b653154fa52e79234c1b6de6))
+* we should not change semantics of ul ([ad3165a](https://github.com/athorcis/athorrent-frontend/commit/ad3165a82c827e6c4f8e695ef4087e5fc66325e7))
+
+### Performance Improvements
+
+* improve perf when detaching backend ([e570060](https://github.com/athorcis/athorrent-frontend/commit/e570060ccb02feee9557377be36180ba7f2c80d5))
+
+### Styles
+
+* drop an unwanted line ([b923d26](https://github.com/athorcis/athorrent-frontend/commit/b923d26a3787847c4de7ff0855c86bed72fd07f1))
+
+### Code Refactoring
+
+* share up-env.sh logic between up-env.sh and compose.sh ([a99e3ec](https://github.com/athorcis/athorrent-frontend/commit/a99e3ec466fb370b839a4184aa2732b4576fb4a0))
+* small cleanup ([6d82bf5](https://github.com/athorcis/athorrent-frontend/commit/6d82bf58e93c4739212ce5619705598f5abece46))
+* use DatePoint instead of DateTimeImmutable ([e07bfdc](https://github.com/athorcis/athorrent-frontend/commit/e07bfdc1b09d75aaacc3f3c4b1ea5b3d4d7c5bbf))
+
+### Build System
+
+* drop sbom support ([cc57ae1](https://github.com/athorcis/athorrent-frontend/commit/cc57ae1bd58ce9cf4bfc13f7cda7501b3df77f86))
+
+### Chores
+
+* add additionnal logs for qbittorrent daemons ([fbcac60](https://github.com/athorcis/athorrent-frontend/commit/fbcac6008d9eb15155a943e43248ade808c97467))
+* add flaresolver to jackett ([badd905](https://github.com/athorcis/athorrent-frontend/commit/badd905e4d95f31bbef28192c6e8af9a2bf9a00d))
+* bump php to 8.5.14 ([8491d50](https://github.com/athorcis/athorrent-frontend/commit/8491d50453f9ada2c63c8dbbd99ef6e7ed8e4de1))
+* **deps-dev:** bump @babel/core from 8.1.5 to 8.1.7 ([bbce794](https://github.com/athorcis/athorrent-frontend/commit/bbce7942e1e1b3aa83188ac16eb30f256eec1465))
+* **deps-dev:** bump @stylistic/eslint-plugin in /tests ([ca06a1c](https://github.com/athorcis/athorrent-frontend/commit/ca06a1c3b5312d4d7e3c913dd728b7b9ae3d6d4c))
+* **deps-dev:** bump cypress from 16.4.0 to 16.5.0 in /tests ([0567ef6](https://github.com/athorcis/athorrent-frontend/commit/0567ef66de9987aae1279b1eba58b0c4230b9f09))
+* **deps-dev:** bump eslint from 10.16.0 to 10.17.0 ([701cfe8](https://github.com/athorcis/athorrent-frontend/commit/701cfe844955bbbab650bdf7e123ff887b10dbe7))
+* **deps-dev:** bump eslint from 10.16.0 to 10.17.0 in /tests ([8b750ed](https://github.com/athorcis/athorrent-frontend/commit/8b750edf5d8d4634e6e68e55e10542df2f02e8b4))
+* **deps-dev:** bump globals from 17.14.0 to 17.15.0 in /tests ([1bf919f](https://github.com/athorcis/athorrent-frontend/commit/1bf919fb4ac830ec2104edfaf78ea7813e380586))
+* **deps-dev:** bump postcss from 8.5.34 to 8.5.35 ([fc69ed5](https://github.com/athorcis/athorrent-frontend/commit/fc69ed509719a45989b72dd3ad2cf6d1dcffa53e))
+* **deps-dev:** bump typescript-eslint from 8.75.0 to 8.76.0 ([9436f75](https://github.com/athorcis/athorrent-frontend/commit/9436f756ca03a1454621eb0d789862ab45a9e3b9))
+* **deps-dev:** bump typescript-eslint from 8.75.0 to 8.76.0 in /tests ([f607430](https://github.com/athorcis/athorrent-frontend/commit/f607430e8d607f8f137928923a7fdd943c3e72cc))
+* **deps:** bump composer from `5b2137f` to `7300b1d` in /docker ([7fe8a14](https://github.com/athorcis/athorrent-frontend/commit/7fe8a146ec2bcebc60741f24eb7f801c8ad3fbfa))
+* **deps:** bump nginx in /docker ([b61057d](https://github.com/athorcis/athorrent-frontend/commit/b61057d4438d54c24505395e090a2d7bd7d858ed))
+* **deps:** bump node from 26.13.1-slim to 26.14.0-slim in /docker ([fea922e](https://github.com/athorcis/athorrent-frontend/commit/fea922ec58ec25782cd53c2ec46e9796ee7b0e41))
+* **deps:** bump node from 26.14.0-slim to 26.15.0-slim in /docker ([3870cd5](https://github.com/athorcis/athorrent-frontend/commit/3870cd58083b4cb824892b97dd554e85a61aea99))
+* disable advisories blocking there is already a cooldown and osv scanning on github ([1716cef](https://github.com/athorcis/athorrent-frontend/commit/1716cefc9e2fffe646b02485983401d13174096e))
+* disable package.json sync ([1c2b014](https://github.com/athorcis/athorrent-frontend/commit/1c2b0147b93d0f4b4bd7206fd6fb4822d70f1ab5))
+* fix entrypoint chmod ([e12776d](https://github.com/athorcis/athorrent-frontend/commit/e12776db7ec26b810d238c1bbc62dc5c609ca83f))
+* fix invalid dependabot syntax ([b6c4a3f](https://github.com/athorcis/athorrent-frontend/commit/b6c4a3f390f36e07f0f32af194060e2add5b92e6))
+* install js package @symfony/ux-translator from npm instead of vendor dir ([f71e159](https://github.com/athorcis/athorrent-frontend/commit/f71e1594fb985d6e8792f9eec4913f97b814c854))
+* replace package versions with known vulnerabilities ([4651c62](https://github.com/athorcis/athorrent-frontend/commit/4651c62cfd757fe3f06a3e55a92e2f6162cb1361))
+* switch to mlocati/install-php-extensions ([91bc2f4](https://github.com/athorcis/athorrent-frontend/commit/91bc2f44c22e5ef380d720bd24d4dfbbc547bc36))
+* try to surface more info when tests fail ([fd91369](https://github.com/athorcis/athorrent-frontend/commit/fd9136998e2fc9dae801b75ffae6140cfecec263))
+* upgrade deps ([83d2dff](https://github.com/athorcis/athorrent-frontend/commit/83d2dfffe7a1f66682ca6bd2351bd01b7e3540bc))
+* upgrade deps ([f00b143](https://github.com/athorcis/athorrent-frontend/commit/f00b143e84f2a5c76273aaa857f0f28b73af2507))
+* upgrade php and js deps ([ac73194](https://github.com/athorcis/athorrent-frontend/commit/ac7319476ac27276e11008aa8565d1c7ded6c304))
+
 ## [3.1.1](https://github.com/athorcis/athorrent-frontend/compare/v3.1.0...v3.1.1) (2026-12-06)
 
 ### Bug Fixes
