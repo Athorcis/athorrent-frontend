@@ -11,7 +11,7 @@
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   },
   "scripts": {
     "lint": "eslint cypress.config.ts cypress && tsc --noEmit --project cypress/tsconfig.json",

@@ -67,7 +67,7 @@ class UserFilesystemEntry extends SubFilesystemEntry implements CacheKeyGetterIn
         return $this->findSharing() !== null;
     }
 
-    public function getCacheKey(): string
+    protected function getRawCacheKey(): string
     {
         $sharable = $this->isSharable();
         $rawKey = $this->internalEntry->path . $this->getModificationTimestamp() . (int) $sharable;
@@ -82,6 +82,11 @@ class UserFilesystemEntry extends SubFilesystemEntry implements CacheKeyGetterIn
             }
         }
 
-        return base64_encode($rawKey);
+        return $rawKey;
+    }
+
+    public function getCacheKey(): string
+    {
+        return base64_encode($this->getRawCacheKey());
     }
 }

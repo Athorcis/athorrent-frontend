@@ -10,9 +10,14 @@ use Athorrent\Utils\TorrentManagerInterface;
 
 class SharedFilesystem extends TorrentFilesystem
 {
-    public function __construct(TorrentManagerInterface $torrentManager, ?User $accessor, Sharing $sharing)
+    public function __construct(TorrentManagerInterface $torrentManager, ?User $accessor, private readonly Sharing $sharing)
     {
         parent::__construct($torrentManager, $accessor, $sharing->getPath());
+    }
+
+    public function getSharing(): Sharing
+    {
+        return $this->sharing;
     }
 
     public function getEntry(string $path): SharedFilesystemEntry
