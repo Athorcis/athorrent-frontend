@@ -1,7 +1,7 @@
 #syntax=docker/dockerfile:1.7-labs
 
-ARG YARN_SWITCH_VERSION=6.0.0-rc.23
-ARG YARN_SWITCH_SHA256=7ad2eb4960738721c375a25986f652b12befea0b8309440229fe9252c97d3849
+ARG YARN_SWITCH_VERSION=6.0.0-rc.24
+ARG YARN_SWITCH_SHA256=466e500aeedc4f911cdc16e5f6385b692072e3f5763bb03f5b4f71a16b748649
 ARG APP_VERSION=dev
 ARG GIT_REVISION=unknown
 ARG IMAGE_CREATED=unknown
@@ -16,11 +16,11 @@ ARG RUN_DIR=/var/www/athorrent
 ARG SYMFONY_APP_ENV=prod
 ARG COMPOSER_ARGS="--no-dev"
 
-FROM docker.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de AS pei
+FROM ghcr.io/mlocati/install-php-extensions:0.13.1@sha256:d19dd41b823799dd0ff12ca6014e0452318f1b323199247045cc1b48d22ecfb3 AS ipe
 
-FROM docker.io/composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS composer
+FROM docker.io/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer
 
-FROM docker.io/node:26.13.1-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS node
+FROM docker.io/node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS node
 
 ARG YARN_SWITCH_VERSION
 ARG YARN_SWITCH_SHA256
@@ -39,7 +39,7 @@ RUN set -eux; \
 
 FROM docker.io/php:8.6.0-fpm@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364 AS base
 
-RUN --mount=type=bind,from=pei,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
+RUN --mount=type=bind,from=ipe,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
     /install-php-extensions \
       apcu intl pcntl pdo_mysql pdo_pgsql pdo_sqlite sockets sysvsem uuid
 
@@ -166,6 +166,12 @@ WORKDIR $RUN_DIR
 
 ARG BUILD_DIR
 COPY --chown=$RUN_USER --from=php-build $RUN_DIR $RUN_DIR
+
+RUN --mount=type=bind,source=composer.json,target=$RUN_DIR/composer.json \
+    --mount=type=bind,source=package.json,target=$RUN_DIR/package.json \
+    --mount=type=bind,source=scripts,target=$RUN_DIR/scripts \
+    composer check:linked-package-versions
+
 COPY --chown=$RUN_USER --from=yarn-build $BUILD_DIR/public/build $RUN_DIR/public/build
 
 RUN --mount=type=bind,from=lint,source=$BUILD_DIR/.lint-ok,target=/tmp/.lint-ok \
@@ -175,7 +181,7 @@ FROM builder AS dev
 
 USER 0
 
-RUN --mount=type=bind,from=pei,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
+RUN --mount=type=bind,from=ipe,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
     /install-php-extensions spx xdebug
 
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates
@@ -208,7 +214,7 @@ LABEL org.opencontainers.image.title="Athorrent PHP" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.revision="${GIT_REVISION}" \
-      org.opencontainers.image.base.name="docker.io/php:8.5.12-fpm" \
+      org.opencontainers.image.base.name="docker.io/php:8.5.14-fpm" \
       org.opencontainers.image.created="${IMAGE_CREATED}"
 
 COPY docker/conf/php/prod.ini /usr/local/etc/php/conf.d/
@@ -224,7 +230,7 @@ COPY --chown=$RUN_USER --from=full-build $RUN_DIR $RUN_DIR
 
 VOLUME ["$RUN_DIR/var/user"]
 
-FROM docker.io/nginx:1.31.10-alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc AS nginx-base
+FROM docker.io/nginx:1.31.11-alpine-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865 AS nginx-base
 COPY docker/conf/nginx/nginx.conf /etc/nginx/conf.d/default.conf
 RUN mkdir -p /var/cache/nginx/qb_assets && chown nginx:nginx /var/cache/nginx/qb_assets
 VOLUME ["/var/cache/nginx/qb_assets"]

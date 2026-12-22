@@ -3,7 +3,7 @@
         "id": "sitelink",
         "type": "inputstring",
         "name": "Site Link",
-        "value": "https://thepiratebay.org/"
+        "value": "https://linuxtracker.org/"
     },
     {
         "id": "cookieheader",

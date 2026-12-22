@@ -35,9 +35,13 @@ class SharingController extends AbstractController
     #[Route(path: '/', methods: 'GET')]
     public function listSharings(Request $request): PaginatedView
     {
-        $view = new PaginatedView($request, $this->sharingRepository, 10, ['user', $this->getUser()], ['path' => SortDirection::Ascending]);
-
-        return $view;
+        return new PaginatedView(
+            $request,
+            $this->sharingRepository,
+            10,
+            ['user', $this->getUser()],
+            ['path' => SortDirection::Ascending]
+        );
     }
 
     /** @return array{url: string} */

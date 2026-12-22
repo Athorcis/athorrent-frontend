@@ -35,9 +35,7 @@ class UserController extends AbstractController
     #[Route(path: '/', methods: 'GET')]
     public function listUsers(Request $request): PaginatedView
     {
-        $view = new PaginatedView($request, $this->userRepository, 10);
-
-        return $view;
+        return new PaginatedView($request, $this->userRepository, 10);
     }
 
     #[Route(path: '/add', methods: ['GET', 'POST'], options: ['csrf' => 'delegate'])]

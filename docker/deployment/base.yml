@@ -22,6 +22,9 @@ x-php-base: &php-base
         - ../../.env
 
 services:
+    flaresolverr:
+        image: docker.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767
+
     jackett:
         image: docker.io/linuxserver/jackett:0.25.48@sha256:cad378d39bb2e06f043678e888999ebf77f6128f3863ee7adc3394f959616752
         hostname: athorrent-jackett
@@ -29,14 +32,14 @@ services:
             - PUID=1000
             - PGID=1000
             - TZ=Europe/Paris
+            - FLARESOLVERR_URL=http://flaresolverr:8191
+        depends_on:
+            flaresolverr:
+                condition: service_started
         volumes:
             - ./conf/jackett/:/ro-config/:ro
-        entrypoint: >
-            bash -c "
-                cp -r /ro-config/. /config/Jackett
-                chown -R 1000:1000 /config;
-                exec /init
-            "
+            - ./scripts/jackett-entrypoint.sh:/jackett-entrypoint.sh:ro
+        entrypoint: /jackett-entrypoint.sh
 
     backend-manager:
         <<: *php-base

@@ -27,7 +27,7 @@ class DefaultController extends AbstractController
         $reauthenticationAttribute = $authenticationUtils->getReAuthenticationAttribute();
         $isReauthentication = $reauthenticationAttribute !== null;
 
-        if ($this->isGranted('ROLE_USER') && !$isReauthentication) {
+        if (!$isReauthentication && $this->isGranted('ROLE_USER')) {
             return $this->redirectToRoute('files_listFiles');
         }
 

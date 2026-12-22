@@ -12,11 +12,13 @@ use Athorrent\Utils\TorrentManagerFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Tools\SchemaTool;
+use Psr\Cache\CacheItemPoolInterface;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Lazy;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
@@ -44,6 +46,8 @@ readonly class InitCommand
         private TorrentManagerFactory $torrentManagerFactory,
         #[Lazy]
         private UserManager $userManager,
+        #[Autowire(service: 'cache.shared')]
+        private CacheItemPoolInterface $cache,
     ) {
     }
 
@@ -58,7 +62,13 @@ readonly class InitCommand
 
         if ($reset) {
             $rootUser = $this->reset($reset);
-            $this->init($io, $rootUser?->getClientIp());
+
+            if ($rootUser === null) {
+                $this->init($io);
+            }
+            else {
+                $this->backendManager->addUser($rootUser);
+            }
         }
         elseif (!$this->doesUserTableExist()) {
             $this->init($io);
@@ -67,7 +77,7 @@ readonly class InitCommand
         return Command::SUCCESS;
     }
 
-    private function init(SymfonyStyle $io, ?string $clientIp = null): void
+    private function init(SymfonyStyle $io): void
     {
         $this->createSchema();
 
@@ -75,7 +85,11 @@ readonly class InitCommand
             ? 'test'
             : bin2hex(random_bytes(24));
 
-        $this->userManager->createUser('admin', $password, 'ROLE_ADMIN', $clientIp);
+        $user = $this->userManager->createUser('admin', $password, 'ROLE_ADMIN');
+
+        if ($this->kernel->getEnvironment() === 'test' && $user->getId() === 1) {
+            $this->cacheTestRootPasswordHash($user);
+        }
 
         if ($this->kernel->getEnvironment() === 'prod') {
             $io->success('Created the initial admin account.');
@@ -97,11 +111,34 @@ readonly class InitCommand
 
         $this->backendManager->clear();
 
-        $this->dropSchema();
+        if ($rootUser instanceof User) {
+            $this->userRepository
+                ->createQueryBuilder('u')
+                ->delete()
+                ->where('u.id != :id')
+                ->setParameter('id', $rootUser->getId())
+                ->getQuery()
+                ->execute();
+        }
+        else {
+            $this->dropSchema();
+        }
 
         $this->removeUserDirectoryContent($reset === ResetMode::Quick);
 
         return $rootUser;
+    }
+
+    private function cacheTestRootPasswordHash(User $user): void
+    {
+        $item = $this->cache->getItem('root_password_hash');
+        $item->set($user->getPassword());
+        $this->cache->save($item);
+    }
+
+    private function getRootPasswordHash(): string
+    {
+        return $this->cache->getItem('root_password_hash')->get();
     }
 
     /**
@@ -150,7 +187,12 @@ readonly class InitCommand
                 return null;
             }
 
-            $this->entityManager->detach($rootUser);
+            $rootUser->setUsername('admin');
+            $rootUser->setPassword($this->getRootPasswordHash());
+            $rootUser->resetSize();
+            $rootUser->getSharings()->clear();
+            $this->entityManager->flush();
+
             $this->backendManager->detachUser($rootUser);
 
             $torrentManager = $this->torrentManagerFactory->create($rootUser);
@@ -172,7 +214,8 @@ readonly class InitCommand
             $fs = new Filesystem();
             $fs->remove($finder);
         }
-        catch (Throwable) {
+        catch (Throwable $e) {
+            dump($e);
             $rootUser = null;
         }
 

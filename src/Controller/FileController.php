@@ -72,7 +72,7 @@ class FileController extends AbstractFileController
         }
 
         if (!$overwrite) {
-            $handle = @fopen($path, 'x');
+            $handle = @fopen($path, 'xb');
 
             if ($handle === false) {
                 if (file_exists($path)) {

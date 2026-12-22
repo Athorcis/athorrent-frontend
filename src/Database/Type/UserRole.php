@@ -9,7 +9,7 @@ enum UserRole: string
     case User = 'ROLE_USER';
     case Admin = 'ROLE_ADMIN';
 
-    public static function fromOrSelf(string|UserRole $value): UserRole
+    public static function fromOrSelf(string|self $value): self
     {
         if ($value instanceof self) {
             return $value;

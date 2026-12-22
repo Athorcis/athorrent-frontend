@@ -43,6 +43,9 @@ class BackendManager
     /** @var SplObjectStorage<PromiseInterface<void>, void> */
     private SplObjectStorage $sleepPromises;
 
+    /** @var SplObjectStorage<PromiseInterface<void>, void> */
+    private SplObjectStorage $stopAwareSleepPromises;
+
     /** @var array<int, BackendInterface> */
     private array $backends;
 
@@ -82,6 +85,7 @@ class BackendManager
         private readonly EntityManagerInterface $entityManager,
     ) {
         $this->sleepPromises = new SplObjectStorage();
+        $this->stopAwareSleepPromises = new SplObjectStorage();
     }
 
     public function run(): void
@@ -185,10 +189,10 @@ class BackendManager
         $this->heartbeatQueue = new SplQueue();
     }
 
-    protected function dottedSleep(float $time): bool
+    protected function dottedSleep(float $time, bool $stopAware = false): bool
     {
         for ($i = 0; $i < $time; ++$i) {
-            if (!$this->sleep(1)) {
+            if (!$this->sleep(1, $stopAware)) {
                 return false;
             }
 
@@ -200,7 +204,7 @@ class BackendManager
         return true;
     }
 
-    protected function sleep(float $time): bool
+    protected function sleep(float $time, bool $stopAware = false): bool
     {
         if ($this->stopping) {
             return false;
@@ -209,20 +213,39 @@ class BackendManager
         $promise = sleep($time);
         $this->sleepPromises->offsetSet($promise);
 
+        if ($stopAware) {
+            $this->stopAwareSleepPromises->offsetSet($promise);
+        }
+
         try {
             await($promise);
         }
         catch (RuntimeException $e) {
             if ($e->getMessage() === 'Timer cancelled') {
-                return false;
+                // @phpstan-ignore booleanNot.alwaysTrue
+                return !$this->stopping;
             }
         }
         finally {
             $this->sleepPromises->offsetUnset($promise);
+            $this->stopAwareSleepPromises->offsetUnset($promise);
         }
 
         // @phpstan-ignore booleanNot.alwaysTrue
         return !$this->stopping;
+    }
+
+    protected function wakeStopAwareSleepers(): void
+    {
+        $promises = [];
+
+        foreach ($this->stopAwareSleepPromises as $promise) {
+            $promises[] = $promise;
+        }
+
+        foreach ($promises as $promise) {
+            $promise->cancel();
+        }
     }
 
     protected function isStopRequested(BackendInterface $backend): bool
@@ -230,11 +253,21 @@ class BackendManager
         return $this->stopRequested[$backend->getUser()->getId()] ?? false;
     }
 
+    private function stopBackendIfRequested(BackendInterface $backend): bool
+    {
+        if (!$this->isStopRequested($backend)) {
+            return false;
+        }
+
+        $backend->setState(BackendState::Stopping);
+        $this->wakeStopAwareSleepers();
+
+        return true;
+    }
+
     protected function startProcess(BackendInterface $backend): void
     {
-        if ($this->isStopRequested($backend)) {
-            $backend->setState(BackendState::Stopping);
-
+        if ($this->stopBackendIfRequested($backend)) {
             return;
         }
 
@@ -245,10 +278,20 @@ class BackendManager
         if ($limiter->consume()->isAccepted()) {
             try {
                 $backend->setProcess($this->createProcess($backend));
+
+                if ($this->stopBackendIfRequested($backend)) {
+                    return;
+                }
+
                 $this->heartbeatQueue->enqueue($backend);
             }
             catch (Throwable $exception) {
                 $this->logger->error(sprintf('Failed to start %s : %s', $backend, $exception->getMessage()), ['exception' => $exception]);
+
+                if ($this->stopBackendIfRequested($backend)) {
+                    return;
+                }
+
                 $this->startQueue->enqueue($backend);
             }
         }
@@ -285,9 +328,7 @@ class BackendManager
 
     protected function processHeartbeat(BackendInterface $backend): void
     {
-        if ($this->isStopRequested($backend)) {
-            $backend->setState(BackendState::Stopping);
-
+        if ($this->stopBackendIfRequested($backend)) {
             return;
         }
 
@@ -303,6 +344,11 @@ class BackendManager
         catch (Throwable $e) {
             $this->logger->error(sprintf('Fail to send heartbeat to %s : %s', $backend, $e->getMessage()), ['exception' => $e]);
             $restart = true;
+        }
+
+        // @phpstan-ignore if.alwaysFalse
+        if ($this->stopBackendIfRequested($backend)) {
+            return;
         }
 
         if ($restart) {
@@ -361,7 +407,7 @@ class BackendManager
                 }
             }
 
-            if (!$this->dottedSleep(10)) {
+            if (!$this->dottedSleep(10, true)) {
                 return;
             }
         }
@@ -475,10 +521,12 @@ class BackendManager
     /**
      * @param BackendState[] $states
      */
-    protected function waitForState(BackendInterface $backend, array $states): void
+    protected function waitForState(BackendInterface $backend, array $states, bool $stopAware = false): void
     {
+        $this->sleep(0);
+
         while (!in_array($backend->getState(), $states, true)) {
-            if (!$this->sleep(1)) {
+            if (!$this->sleep(1, $stopAware)) {
                 return;
             }
         }
@@ -515,7 +563,8 @@ class BackendManager
 
         if (in_array($state, [BackendState::Starting, BackendState::Updating, BackendState::Running, BackendState::Unknown], true)) {
             $this->stopRequested[$id] = true;
-            $this->waitForState($backend, [BackendState::Stopping]);
+            $this->wakeStopAwareSleepers();
+            $this->waitForState($backend, [BackendState::Stopping], true);
         }
         elseif ($state === BackendState::Failed) {
             $this->failedBackends->offsetUnset($backend);

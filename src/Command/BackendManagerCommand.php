@@ -68,14 +68,6 @@ class BackendManagerCommand extends Command
     {
         $path = $request->getUri()->getPath();
 
-        if ($this->backendManagerSecret === '') {
-            return Response::json(['status' => 'error', 'message' => 'Backend manager secret is not configured'])->withStatus(503);
-        }
-
-        if (!hash_equals($this->backendManagerSecret, $request->getHeaderLine('X-API-Key'))) {
-            return Response::json(['status' => 'error', 'message' => 'Unauthorized'])->withStatus(401);
-        }
-
         try {
             if ($path === '/healthz' && $request->getMethod() === 'GET') {
                 $backendCount = $this->backendManager->getBackendCount();
@@ -87,7 +79,16 @@ class BackendManagerCommand extends Command
                     'fail_count' => $failedBackendsCount,
                 ]);
             }
-            elseif ($path === '/user/add' && $request->getMethod() === 'POST') {
+
+            if ($this->backendManagerSecret === '') {
+                return Response::json(['status' => 'error', 'message' => 'Backend manager secret is not configured'])->withStatus(503);
+            }
+
+            if (!hash_equals($this->backendManagerSecret, $request->getHeaderLine('X-API-Key'))) {
+                return Response::json(['status' => 'error', 'message' => 'Unauthorized'])->withStatus(401);
+            }
+
+            if ($path === '/user/add' && $request->getMethod() === 'POST') {
                 $this->backendManager->addUser((int) $request->getQueryParams()['id']);
 
                 return Response::json([

@@ -15,8 +15,10 @@ cache:
     app: cache.adapter.apcu
 
     # Namespaced pools use the above "app" backend by default
-    #pools:
-        #my.dedicated.cache: null
+    pools:
+        cache.shared:
+            adapter: cache.adapter.pdo
+            provider: 'sqlite:/var/www/athorrent/var/lib/cache.sqlite'
 
 when@dev:
     cache:

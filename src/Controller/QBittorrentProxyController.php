@@ -203,7 +203,7 @@ class QBittorrentProxyController extends AbstractController
             return $mapped;
         }
 
-        return fopen($file->getPathname(), 'r');
+        return fopen($file->getPathname(), 'rb');
     }
 
     /**

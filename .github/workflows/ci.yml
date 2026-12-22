@@ -59,15 +59,6 @@ jobs:
               with:
                   artifact-name: cypress-built-image-artifacts
 
-            - name: Set up Trivy
-              uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
-
-            - name: Set up ORAS
-              uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128 # v2.0.4
-
-            - name: Generate image SBOMs
-              run: bash docker/scripts/generate-sbom.sh
-
             - name: Publish tested Docker images
               shell: bash
               env:

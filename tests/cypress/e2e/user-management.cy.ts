@@ -1,5 +1,5 @@
 import { DEFAULT_PASSWORD, DEFAULT_USERNAME, uploadFile } from '../support/commands';
-import { createAltUser, pathWithLocale, resetTestData } from '../support/utils';
+import { ALT_USERNAME, createAltUser, pathWithLocale, resetTestData, userRow } from '../support/utils';
 
 describe('user-management', () => {
     beforeEach(() => {
@@ -23,7 +23,7 @@ describe('user-management', () => {
 
         cy.visit(pathWithLocale('/administration/users/'));
 
-        cy.get('.user-switch').click();
+        userRow(ALT_USERNAME).find('.user-switch').click();
         cy.url().should('contain', pathWithLocale('/user/files/'));
         cy.get(`.sidebar > a[href="${pathWithLocale('/administration/users/')}"]`).should('not.exists');
         cy.logout('.exit-impersonation-button');
@@ -58,9 +58,9 @@ describe('user-management', () => {
         createAltUser();
 
         cy.visit(pathWithLocale('/administration/users/'));
-        cy.get('#user-2 .user-remove').click();
+        userRow(ALT_USERNAME).find('.user-remove').click();
         cy.confirmModal();
 
-        cy.get('#user-2 > .user-name').should('not.exist');
+        userRow(ALT_USERNAME).should('not.exist');
     });
 });

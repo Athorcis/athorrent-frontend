@@ -7,6 +7,10 @@ export default defineConfig({
         locale: 'fr',
     },
 
+    // Work around intermittent Chrome native-network Fetch failures in Cypress 16.5.x.
+    // https://github.com/cypress-io/cypress/issues/35816
+    forceHttp1: true,
+
     e2e: {
         baseUrl: 'https://athorrent.local',
 

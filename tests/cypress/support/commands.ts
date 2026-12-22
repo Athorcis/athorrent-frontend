@@ -21,7 +21,9 @@ Cypress.Commands.add('login', function (username: string = DEFAULT_USERNAME, pas
 
         cy.url().should('contain', pathWithLocale('/user/files/'));
     }, {
+        cacheAcrossSpecs: true,
         validate: () => {
+            cy.visit(pathWithLocale('/user/files/'));
             cy.elementExists(LOGOUT_BUTTON_SELECTOR).then(exists => {
                 if (!exists) {
                     throw new Error('Login failed');

@@ -12,7 +12,9 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - update-types: ["version-update:semver-major"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@symfony/ux-translator"
   - package-ecosystem: "composer"
     directory: "/"
     schedule:
@@ -20,7 +22,8 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - update-types: ["version-update:semver-major"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/docker"
     schedule:
@@ -28,7 +31,8 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - update-types: ["version-update:semver-major"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -36,7 +40,8 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - update-types: ["version-update:semver-major"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/tests"
     schedule:
@@ -44,4 +49,5 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - update-types: ["version-update:semver-major"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
