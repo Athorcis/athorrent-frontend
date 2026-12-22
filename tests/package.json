@@ -8,7 +8,7 @@
     "adm-zip": "^0.6.1",
     "cypress": "^16.5.1",
     "cypress-map": "^1.59.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"
