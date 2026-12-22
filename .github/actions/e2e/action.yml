@@ -3,7 +3,7 @@ description: Build local Docker images, run the Cypress E2E suite, and collect f
 
 inputs:
     artifact-name:
-        description: Name for the uploaded Cypress failure artifacts
+        description: Name for uploaded E2E failure artifacts
         required: true
 
 runs:
@@ -26,7 +26,28 @@ runs:
           shell: bash
           run: docker/scripts/test.sh
 
-        - name: Upload Cypress artifacts
+        - name: Collect Docker, Symfony, and Jackett logs on failure
+          if: failure()
+          shell: bash
+          run: |
+              export CI=true ENV=test
+              status=0
+
+              bash docker/scripts/compose.sh logs --no-color --timestamps --tail=all > docker-compose-logs.txt 2>&1 || status=1
+              bash docker/scripts/compose.sh exec -T php sh -c 'for file in var/log/*.log; do if [ -f "$file" ]; then printf "\n--- %s ---\n" "$file"; cat "$file"; fi; done' > symfony-php-logs.txt 2>&1 || status=1
+              bash docker/scripts/compose.sh exec -T backend-manager sh -c 'for file in var/log/*.log; do if [ -f "$file" ]; then printf "\n--- %s ---\n" "$file"; cat "$file"; fi; done' > symfony-backend-manager-logs.txt 2>&1 || status=1
+              bash docker/scripts/compose.sh exec -T jackett sh -c 'find /config -type f "(" -name "log.txt*" -o -name "updater.txt*" ")" -print -exec cat {} +' > jackett-file-logs.txt 2>&1 || status=1
+              docker ps -a --filter label=com.athorrent.user --no-trunc > user-backend-containers.txt 2>&1 || status=1
+              for container_id in $(docker ps -aq --filter label=com.athorrent.user); do
+                  {
+                      printf '\n--- %s ---\n' "$container_id"
+                      docker inspect --format 'name={{.Name}} image={{.Config.Image}} state={{json .State}} ports={{json .NetworkSettings.Ports}} networks={{json .NetworkSettings.Networks}}' "$container_id"
+                      docker logs --timestamps --tail=100 "$container_id" 2>&1 | sed -E '/(password|token|secret|credential)/I s/.*/[REDACTED sensitive log line]/'
+                  } >> user-backend-containers.txt 2>&1 || status=1
+              done
+              exit "$status"
+
+        - name: Upload failure artifacts
           if: failure()
           uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
           with:
@@ -34,9 +55,9 @@ runs:
               path: |
                   tests/cypress/screenshots
                   tests/cypress/videos
+                  docker-compose-logs.txt
+                  symfony-php-logs.txt
+                  symfony-backend-manager-logs.txt
+                  jackett-file-logs.txt
+                  user-backend-containers.txt
               if-no-files-found: ignore
-
-        - name: Dump docker logs on failure
-          if: failure()
-          shell: bash
-          run: docker logs athorrent-test-backend-manager-1

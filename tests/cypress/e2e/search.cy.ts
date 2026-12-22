@@ -18,13 +18,13 @@ describe('search', () => {
     });
 
     it('should return results', () => {
-        searchTorrents('debian security');
+        searchTorrents('sparkylinux');
 
         cy.get('tbody').should('have.descendants', 'tr');
     });
 
     it('should allow to search specific source', () => {
-        searchTorrents('debian security', 'nyaasi');
+        searchTorrents('sparkylinux', 'nyaasi');
 
         cy.get('tbody').should('not.exist');
     });
