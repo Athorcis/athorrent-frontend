@@ -16,7 +16,7 @@ ARG RUN_DIR=/var/www/athorrent
 ARG SYMFONY_APP_ENV=prod
 ARG COMPOSER_ARGS="--no-dev"
 
-FROM docker.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de AS pei
+FROM ghcr.io/mlocati/install-php-extensions:0.13.1@sha256:d19dd41b823799dd0ff12ca6014e0452318f1b323199247045cc1b48d22ecfb3 AS ipe
 
 FROM docker.io/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer
 
@@ -39,7 +39,7 @@ RUN set -eux; \
 
 FROM docker.io/php:8.5.13-fpm@sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9 AS base
 
-RUN --mount=type=bind,from=pei,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
+RUN --mount=type=bind,from=ipe,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
     /install-php-extensions \
       apcu intl pcntl pdo_mysql pdo_pgsql pdo_sqlite sockets sysvsem uuid
 
@@ -181,7 +181,7 @@ FROM builder AS dev
 
 USER 0
 
-RUN --mount=type=bind,from=pei,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
+RUN --mount=type=bind,from=ipe,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
     /install-php-extensions spx xdebug
 
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates
