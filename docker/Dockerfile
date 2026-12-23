@@ -16,7 +16,7 @@ ARG RUN_DIR=/var/www/athorrent
 ARG SYMFONY_APP_ENV=prod
 ARG COMPOSER_ARGS="--no-dev"
 
-FROM ghcr.io/mlocati/install-php-extensions:0.13.1@sha256:d19dd41b823799dd0ff12ca6014e0452318f1b323199247045cc1b48d22ecfb3 AS ipe
+FROM ghcr.io/mlocati/install-php-extensions:0.14.0@sha256:bafc2558cb279f4c744c93d14f46d769b89027a83837a2905504862787630f04 AS ipe
 
 FROM docker.io/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer
 
