@@ -6,7 +6,7 @@
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "26.6.12",
     "adm-zip": "^0.6.1",
-    "cypress": "^16.5.1",
+    "cypress": "^16.6.0",
     "cypress-map": "^1.59.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
