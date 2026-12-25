@@ -6,7 +6,7 @@
   "type": "module",
   "dependencies": {
     "@symfony/ux-translator": "3.9.0",
-    "@videojs/html": "^10.9.0",
+    "@videojs/html": "^10.10.0",
     "dropzone": "~6.3.5",
     "typescript-http-client": "~0.10.5"
   },
