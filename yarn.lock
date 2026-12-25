@@ -1930,20 +1930,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stylistic/stylelint-plugin@npm:^6.0.2":
-  version: 6.0.2
-  resolution: "@stylistic/stylelint-plugin@npm:6.0.2"
+"@stylistic/stylelint-plugin@npm:^6.1.0":
+  version: 6.1.0
+  resolution: "@stylistic/stylelint-plugin@npm:6.1.0"
   dependencies:
     "@csstools/css-parser-algorithms": "npm:^4.0.3"
     "@csstools/css-tokenizer": "npm:^4.0.3"
     "@csstools/media-query-list-parser": "npm:^5.0.3"
-    postcss: "npm:^8.5.33"
+    postcss: "npm:^8.5.35"
     postcss-selector-parser: "npm:^7.2.1"
     postcss-value-parser: "npm:^4.2.0"
     style-search: "npm:^0.1.0"
   peerDependencies:
     stylelint: ^18.1.0
-  checksum: 10/c2acacaa34f7e6a72d6b05a575a3ba031eca4277bf53671b7c6fd548d05ef6ddaf9b1e0bec3014bee699068007786a1197b4ae4dc2608d8269b5e187a0d6fa09
+  checksum: 10/9fd237ac1c1d3870f45e6245963010f7d71996078b42c9e802ae388a331d7b779b42f70e90517580aaa5ac6e1267f3ea0643cef66e8d8ec4ef0039661692911e
   languageName: node
   linkType: hard
 
@@ -2849,7 +2849,7 @@ __metadata:
     "@babel/preset-typescript": "npm:^8.1.8"
     "@eslint/js": "npm:^10.0.1"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
-    "@stylistic/stylelint-plugin": "npm:^6.0.2"
+    "@stylistic/stylelint-plugin": "npm:^6.1.0"
     "@symfony/ux-translator": "npm:3.9.0"
     "@symfony/webpack-encore": "npm:^7.2.1"
     "@types/node": "npm:^26.6.12"
@@ -4936,7 +4936,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.5.33, postcss@npm:^8.5.34":
+"postcss@npm:^8.5.34":
   version: 8.5.34
   resolution: "postcss@npm:8.5.34"
   dependencies:
