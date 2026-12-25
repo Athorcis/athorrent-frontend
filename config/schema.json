@@ -3502,7 +3502,8 @@
                                                                         },
                                                                         {
                                                                             "type": [
-                                                                                "boolean"
+                                                                                "boolean",
+                                                                                "string"
                                                                             ]
                                                                         }
                                                                     ]
@@ -3932,7 +3933,8 @@
                                                                                     },
                                                                                     {
                                                                                         "type": [
-                                                                                            "boolean"
+                                                                                            "boolean",
+                                                                                            "string"
                                                                                         ]
                                                                                     }
                                                                                 ]
@@ -11078,39 +11080,7 @@
                             "globals": {
                                 "$ref": "#/$defs/types/object_null_or_true",
                                 "additionalProperties": {
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "properties": {
-                                                "value": {
-                                                    "$ref": "#/$defs/types/variable"
-                                                },
-                                                "message": {
-                                                    "$ref": "#/$defs/types/string_null"
-                                                },
-                                                "parameters": {
-                                                    "$ref": "#/$defs/types/object_null_or_true",
-                                                    "additionalProperties": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    }
-                                                },
-                                                "domain": {
-                                                    "$ref": "#/$defs/types/string_null"
-                                                }
-                                            },
-                                            "patternProperties": {
-                                                "^parameter$": {
-                                                    "$ref": "#/$defs/types/variable"
-                                                }
-                                            },
-                                            "additionalProperties": false
-                                        },
-                                        {
-                                            "type": [
-                                                "string"
-                                            ]
-                                        }
-                                    ]
+                                    "$ref": "#/$defs/types/variable"
                                 },
                                 "description": "Global parameters.",
                                 "examples": [
