@@ -2850,7 +2850,7 @@ __metadata:
     conventional-commits-parser: "npm:^7.1.5"
     dropzone: "npm:~6.3.5"
     eslint: "npm:^10.17.0"
-    intl-messageformat: "npm:^12.2.1"
+    intl-messageformat: "npm:^12.2.2"
     jiti: "npm:^2.7.0"
     postcss: "npm:^8.5.35"
     postcss-loader: "npm:^8.2.2"
@@ -4131,13 +4131,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-messageformat@npm:^12.2.1":
-  version: 12.2.1
-  resolution: "intl-messageformat@npm:12.2.1"
+"intl-messageformat@npm:^12.2.2":
+  version: 12.2.2
+  resolution: "intl-messageformat@npm:12.2.2"
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
     "@formatjs/icu-messageformat-parser": "npm:3.5.23"
-  checksum: 10/81fd33f64a8d71075cd6039833318cf2b78ccf8eddb0bd03fafb4a6face98bfb0b3a5faaae9f466511de08582d72ff973490da7ba199dc0c9f638f77b8cfa29b
+  checksum: 10/0652217f8fe19b5901862e052910914209466c2ca2cb5b006eeeb949a89308303ac120062736d18c5c7f4d5393086bda08803f24516443eafc42231304182691
   languageName: node
   linkType: hard
 
