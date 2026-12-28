@@ -37,7 +37,7 @@ RUN set -eux; \
     chmod 0755 /usr/local/bin/yarn; \
     rm /tmp/yarn.zip
 
-FROM docker.io/php:8.5.14-fpm@sha256:e4a0ce80fc551507e3cd4181d23bb29f6fcc7dd1e03421126abe57a5603320a2 AS base
+FROM docker.io/php:8.6.0-fpm@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364 AS base
 
 RUN --mount=type=bind,from=ipe,source=/usr/bin/install-php-extensions,target=/install-php-extensions \
     /install-php-extensions \
