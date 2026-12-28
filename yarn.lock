@@ -1897,6 +1897,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@simple-libs/stream-utils@npm:^2.0.1":
+  version: 2.0.1
+  resolution: "@simple-libs/stream-utils@npm:2.0.1"
+  checksum: 10/d72737f97a7a6bcfc632e39e57a58472fe656b445969f0d3065b53e600f4f731c9e7e322a2063ea95a098922d37fc219a3d098797cc82460c6172bfcfd635f52
+  languageName: node
+  linkType: hard
+
 "@stylistic/eslint-plugin@npm:^6.1.0":
   version: 6.1.0
   resolution: "@stylistic/eslint-plugin@npm:6.1.0"
@@ -2847,7 +2854,7 @@ __metadata:
     compression-webpack-plugin: "npm:^12.0.0"
     conventional-changelog-conventionalcommits: "npm:^10.4.3"
     conventional-commits-filter: "npm:^6.0.1"
-    conventional-commits-parser: "npm:^7.1.5"
+    conventional-commits-parser: "npm:^7.1.6"
     dropzone: "npm:~6.3.5"
     eslint: "npm:^10.17.0"
     intl-messageformat: "npm:^12.2.2"
@@ -3304,15 +3311,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"conventional-commits-parser@npm:^7.1.5":
-  version: 7.1.5
-  resolution: "conventional-commits-parser@npm:7.1.5"
+"conventional-commits-parser@npm:^7.1.6":
+  version: 7.1.6
+  resolution: "conventional-commits-parser@npm:7.1.6"
   dependencies:
-    "@simple-libs/stream-utils": "npm:^2.0.0"
+    "@simple-libs/stream-utils": "npm:^2.0.1"
     argue-cli: "npm:^3.1.0"
   bin:
     conventional-commits-parser: ./dist/cli/index.js
-  checksum: 10/7fed5fec3fd49db1b534cb468e3ec7768a9ccebdb6c74cd6e1c68af75e5cadf79ab8d779e24b0a04daf9ee88067417a38e01c365e54cb4a9a48c991438a86020
+  checksum: 10/c042315d35e6ff76bb1ae419fb57450d1909d4181edd675f4d2a82f31c9cee681a1ec996db4ba58f830bb4bbdd9972f4cc8d8f3217937dce20f48b65202e67a6
   languageName: node
   linkType: hard
 
