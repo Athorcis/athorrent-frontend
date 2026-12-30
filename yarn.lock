@@ -2850,7 +2850,7 @@ __metadata:
     "@types/node": "npm:^26.6.12"
     "@videojs/html": "npm:^10.10.0"
     autoprefixer: "npm:^10.7.1"
-    commit-and-tag-version: "npm:^13.6.1"
+    commit-and-tag-version: "npm:^13.6.2"
     compression-webpack-plugin: "npm:^12.0.0"
     conventional-changelog-conventionalcommits: "npm:^10.4.3"
     conventional-commits-filter: "npm:^6.0.1"
@@ -3174,9 +3174,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commit-and-tag-version@npm:^13.6.1":
-  version: 13.6.1
-  resolution: "commit-and-tag-version@npm:13.6.1"
+"commit-and-tag-version@npm:^13.6.2":
+  version: 13.6.2
+  resolution: "commit-and-tag-version@npm:13.6.2"
   dependencies:
     "@conventional-changelog/git-client": "npm:3.2.0"
     "@conventional-changelog/template": "npm:1.4.1"
@@ -3196,7 +3196,7 @@ __metadata:
     yargs: "npm:^18.2.1"
   bin:
     commit-and-tag-version: bin/cli.js
-  checksum: 10/e9b6daa779ce78331d429b1a3bc751023aecafe993b460781b86283bc78bde9b8d10154a4f84ba21231e03dcd787e90d1b886ff44bbe9465bf17bf62656a72e5
+  checksum: 10/9af69beeb2e6469a968203b962c230ffc94b5c6fd1fb5f40621ede1ca5e91860d4347966ad0fc1f010676932865d8ed1db6ba03d362d360d6408b7b8ea4beced
   languageName: node
   linkType: hard
 
