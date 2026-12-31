@@ -2896,7 +2896,7 @@ __metadata:
     typescript: "npm:~6.0.3"
     typescript-eslint: "npm:^8.77.0"
     typescript-http-client: "npm:~0.10.5"
-    webpack: "npm:^5.114.2"
+    webpack: "npm:^5.114.3"
     webpack-cli: "npm:^7.3.3"
     webpack-notifier: "npm:^1.17.0"
   languageName: unknown
@@ -6217,9 +6217,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:^5.114.2":
-  version: 5.114.2
-  resolution: "webpack@npm:5.114.2"
+"webpack@npm:^5.114.3":
+  version: 5.114.3
+  resolution: "webpack@npm:5.114.3"
   dependencies:
     "@types/estree": "npm:^1.0.8"
     "@types/json-schema": "npm:^7.0.15"
@@ -6242,7 +6242,7 @@ __metadata:
       optional: true
   bin:
     webpack: bin/webpack.js
-  checksum: 10/a6cb9179938bfe203ca0586dfb0153272bb0f9858349d8429104e05618a5ee62bcefda83142ddb4fc30230d2c9f6a6397e480507f002952d74087d3e6aadd171
+  checksum: 10/f90a5a44198110d03794a90b182ae87a594c065f0ea9921cb0a53fb7b700df3061654cde5ecbb8f16fc60c8fa1d940686045c180fbc580df51b6db9e750122e0
   languageName: node
   linkType: hard
 
