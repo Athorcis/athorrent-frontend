@@ -3,7 +3,7 @@
   "packageManager": "yarn@4.19.0",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^6.1.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
     "@types/node": "26.6.12",
     "adm-zip": "^0.6.1",
     "cypress": "^16.7.0",
